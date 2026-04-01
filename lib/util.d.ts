@@ -74,6 +74,39 @@ export declare function createFnChalkByConsole<CI extends Console2>(console: CI)
  */
 export declare function chalkByConsoleMaybe<CI extends Console2>(console?: CI): IChalk;
 /**
+ * 嘗試從 Console2 實例取得 Chalk 實例（核心函式）
+ * Try to get Chalk instance from Console2 instance (core function)
+ *
+ * 此函式嘗試從 Console2 實例中取得關聯的 Chalk 實例
+ * 若 Console2 沒有設定 Chalk，則嘗試取得其 chalk 屬性
+ * This function attempts to get the associated Chalk instance from Console2 instance
+ * If Console2 doesn't have Chalk set, attempts to get its chalk property
+ *
+ * 處理流程：
+ * 1. 嘗試從 SYM_CHALK 符號取得 Chalk 實例
+ * 2. 若無，則嘗試從 console.chalk 屬性取得
+ * 3. 若都沒有，回傳 undefined
+ *
+ * Processing flow:
+ * 1. Try to get Chalk instance from SYM_CHALK symbol
+ * 2. If not found, try to get from console.chalk property
+ * 3. If neither exists, return undefined
+ *
+ * @param console - Console2 實例 / Console2 instance
+ * @returns Chalk 實例（若存在）/ Chalk instance (if exists)
+ *
+ * @example
+ * ```typescript
+ * import { Console2 } from 'debug-color2';
+ * import { _chalkByConsoleMaybeCore } from 'debug-color2/lib/util';
+ *
+ * const console = new Console2();
+ * const chalk = _chalkByConsoleMaybeCore(console);
+ * // 取得與 console 關聯的 Chalk 實例
+ * ```
+ */
+export declare function _chalkByConsoleMaybeCore<CI extends Console2>(console?: CI): IChalk;
+/**
  * 建立一個具有 Chalk 風格的日誌函數
  * Create a Chalk-styled log function
  *
@@ -99,4 +132,4 @@ export declare function hasConsoleStream(target: IConsoleWithStream<object>): bo
  * @param value - 要檢查的值 / Value to check
  * @returns 是否包含 / Whether contains
  */
-export declare function arrayIncludes<T>(arr: ITSArrayListMaybeReadonly<T>, value: any): value is T;
+export declare function arrayIncludes<T>(arr: ITSArrayListMaybeReadonly<T>, value: unknown | NoInfer<T>): value is T;

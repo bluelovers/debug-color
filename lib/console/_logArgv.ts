@@ -148,6 +148,7 @@ export function _logArgv(this: Console2, argv: any[], name: string = 'log', fail
 
 		if (_ok)
 		{
+			// @ts-ignore
 			let ret = (this._labelFormat ?? _labelFormat)({
 				name,
 				argv,

@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`style-clone _cloneChalk2 should match snapshot for background styles 1`] = `"hello"`;
+
+exports[`style-clone _cloneChalk2 should match snapshot for chained clone 1`] = `"hello"`;
+
+exports[`style-clone _cloneChalk2 should match snapshot for simple clone 1`] = `"hello"`;
+
+exports[`style-clone _consoleStyleMerge should apply styles in order 1`] = `undefined`;

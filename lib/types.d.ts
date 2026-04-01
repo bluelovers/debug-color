@@ -18,6 +18,17 @@ import { ICrossConsole, IMethods } from './types/CrossConsole';
 /** 寫入串流介面 / Write stream interface */
 export type { IWriteStream };
 /**
+ * only use this for avoid typescript error
+ */
+export interface IChalkRuntime extends IChalk {
+    _styles?: {
+        open: string;
+        close: string;
+        closeRe: RegExp;
+    }[];
+    hasGrey?: boolean;
+}
+/**
  * 選項顏色屬性名稱
  * Options color property names
  */

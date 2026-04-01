@@ -452,13 +452,13 @@ export declare class Console2 {
      */
     withOptions(options: IOptions): this;
     /**
-     * 建立 Console2 的淺層複製品
-     * Create a shallow copy of Console2
+     * 建立 Console2 實例的克隆
+     * Create a clone of Console2 instance
      *
-     * 內部方法，用於建立具有相同配置的新實例
-     * Internal method for creating new instance with same configuration
+     * 此方法建立一個新的可呼叫 Console2 實例
+     * This method creates a new callable Console2 instance
      *
-     * @returns 新的 Console2 實例 / New Console2 instance
+     * @returns 新的 Console2 克隆實例 / New Console2 clone instance
      *
      * @example
      * ```typescript
