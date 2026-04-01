@@ -20,9 +20,23 @@ export type { IChalk, ILevel, IChalkOptions }
 import IWriteStream = NodeJS.WriteStream;
 import { methods } from './fill-property';
 import { ICrossConsole, IMethods } from './types/CrossConsole';
+import { Console2 } from './node';
 
 /** 寫入串流介面 / Write stream interface */
 export type { IWriteStream }
+
+/**
+ * only use this for avoid typescript error
+ */
+export interface IChalkRuntime extends IChalk
+{
+	_styles?: { 
+		open: string;
+		close: string;
+		closeRe: RegExp;
+	}[];
+	hasGrey?: boolean;
+}
 
 /**
  * 選項顏色屬性名稱

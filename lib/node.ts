@@ -25,6 +25,7 @@ import { arrayIncludes, hasConsoleStream, isForceColor } from './util';
 import { IChalk, IOptions, IStyles, IConsoleWithStream, InspectOptions, ILevel, IWriteStream } from './types';
 import { ICrossConsole, IMethods } from './types/CrossConsole';
 import { bindBaseMethods, setBindThis } from './util/bindBaseMethods';
+import { _cloneConsole } from './util/style-clone';
 import { _logArgv, _logErrorArgv } from './console/_logArgv';
 import { _time } from './console/_time';
 import { _logFormat } from './console/_logFormat';
@@ -649,13 +650,13 @@ export class Console2
 	}
 
 	/**
-	 * 建立 Console2 的淺層複製品
-	 * Create a shallow copy of Console2
+	 * 建立 Console2 實例的克隆
+	 * Create a clone of Console2 instance
 	 *
-	 * 內部方法，用於建立具有相同配置的新實例
-	 * Internal method for creating new instance with same configuration
+	 * 此方法建立一個新的可呼叫 Console2 實例
+	 * This method creates a new callable Console2 instance
 	 *
-	 * @returns 新的 Console2 實例 / New Console2 instance
+	 * @returns 新的 Console2 克隆實例 / New Console2 clone instance
 	 *
 	 * @example
 	 * ```typescript
@@ -667,31 +668,7 @@ export class Console2
 	 */
 	protected _clone(): this
 	{
-		const self = this;
-
-		let o = function Console2Method(...argv)
-		{
-			// @ts-ignore
-			return o.log(...argv);
-		};
-
-		/**
-		 * allow hacking parent object
-		 */
-		// @ts-ignore
-		//o.__proto__ = this.__proto__.constructor.prototype;
-		o.__proto__ = this;
-
-		//o = o.bind(o);
-
-		o[SYM_CONSOLE] = self[SYM_CONSOLE];
-		o[SYM_DATA] = self[SYM_DATA];
-
-		// @ts-ignore
-		bindBaseMethods(o);
-
-		// @ts-ignore
-		return o;
+		return _cloneConsole(this);
 	}
 
 	/**

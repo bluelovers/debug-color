@@ -93,6 +93,7 @@
   },
   "dependencies": {
     "@types/luxon": "^3.7.1",
+    "ansi-styles": "<6 >=5.2.0",
     "chalk": "<3 >=2.4.2",
     "env-bool": "^2.0.1",
     "luxon": "^3.7.2",
@@ -100,6 +101,7 @@
     "tslib": "^2.8.1"
   },
   "devDependencies": {
+    "@bluelovers/jest-config": "^1.1.11",
     "@bluelovers/tsconfig": "^2.0.2",
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
