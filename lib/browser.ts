@@ -1,9 +1,3 @@
-/**
- * 瀏覽器 Console2 實作
- *
- * 專為瀏覽器環境設計的 Console2 子類
- */
-
 import ConsoleNode from './node';
 import { IOptions } from './types';
 

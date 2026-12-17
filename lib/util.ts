@@ -1,8 +1,3 @@
-/**
- * 工具函數模組
- *
- * @created 2018/6/29
- */
 import chalk, { Level } from 'chalk';
 import { envBool } from 'env-bool';
 import { Console2 } from './node';
