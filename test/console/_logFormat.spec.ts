@@ -4,8 +4,9 @@
  * 測試 Console2 內部用於日誌格式化的函數
  */
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { describe, test } from 'node:test';
+import '../helpers/snapshot';
 import { _logFormat } from '../../lib/console/_logFormat';
 
 describe(`Console Internal - _logFormat`, () =>
@@ -17,25 +18,25 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：單一字串參數應該直接回傳
 		 */
-		test(`should return single string argument`, () =>
+		test(`should return single string argument`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('hello');
-			expect(result).toBe('hello');
+			t.assert.strictEqual(result, 'hello');
 		});
 
 		/**
 		 * 測試：多個字串參數應該用空格連接
 		 */
-		test(`should join multiple string arguments`, () =>
+		test(`should join multiple string arguments`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('hello', 'world');
-			expect(result).toBe('hello world');
+			t.assert.strictEqual(result, 'hello world');
 		});
 
 		/**
 		 * 測試：快照記錄字串參數結果
 		 */
-		test(`should match snapshot for string arguments`, () =>
+		test(`should match snapshot for string arguments`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{ input: ['single'], expected: 'single' },
@@ -49,7 +50,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...tc.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});
@@ -60,30 +61,30 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：物件參數應該被格式化為字串
 		 */
-		test(`should format object to string`, () =>
+		test(`should format object to string`, (t: test.TestContext) =>
 		{
 			const obj = { name: 'test', value: 123 };
 			const result = _logFormat(obj);
 
-			expect(typeof result).toBe('string');
-			expect(result).toContain('test');
+			t.assert.strictEqual(typeof result, 'string');
+			t.assert.ok(result.includes('test'));
 		});
 
 		/**
 		 * 測試：混合物件和字串應該正確格式化
 		 */
-		test(`should format mixed object and string`, () =>
+		test(`should format mixed object and string`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('message:', { foo: 'bar' });
 
-			expect(typeof result).toBe('string');
-			expect(result).toMatchSnapshot();
+			t.assert.strictEqual(typeof result, 'string');
+			t.assert.snapshot(result);
 		});
 
 		/**
 		 * 測試：快照記錄物件參數結果
 		 */
-		test(`should match snapshot for object arguments`, () =>
+		test(`should match snapshot for object arguments`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{
@@ -106,7 +107,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...tc.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});
@@ -117,25 +118,25 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：數字參數應該被轉換為字串
 		 */
-		test(`should convert number to string`, () =>
+		test(`should convert number to string`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(42);
-			expect(result).toBe('42');
+			t.assert.strictEqual(result, '42');
 		});
 
 		/**
 		 * 測試：多個數字應該用空格連接
 		 */
-		test(`should join multiple numbers`, () =>
+		test(`should join multiple numbers`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(1, 2, 3);
-			expect(result).toBe('1 2 3');
+			t.assert.strictEqual(result, '1 2 3');
 		});
 
 		/**
 		 * 測試：快照記錄數字參數結果
 		 */
-		test(`should match snapshot for number arguments`, () =>
+		test(`should match snapshot for number arguments`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{ input: [0], expected: '0' },
@@ -150,7 +151,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...tc.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});
@@ -161,43 +162,43 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：undefined 應該被格式化為 'undefined'
 		 */
-		test(`should format undefined`, () =>
+		test(`should format undefined`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(undefined);
-			expect(result).toBe('undefined');
+			t.assert.strictEqual(result, 'undefined');
 		});
 
 		/**
 		 * 測試：null 應該被格式化為 'null'
 		 */
-		test(`should format null`, () =>
+		test(`should format null`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(null);
-			expect(result).toBe('null');
+			t.assert.strictEqual(result, 'null');
 		});
 
 		/**
 		 * 測試：NaN 應該被格式化為 'NaN'
 		 */
-		test(`should format NaN`, () =>
+		test(`should format NaN`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(NaN);
-			expect(result).toBe('NaN');
+			t.assert.strictEqual(result, 'NaN');
 		});
 
 		/**
 		 * 測試：Infinity 應該被格式化為 'Infinity'
 		 */
-		test(`should format Infinity`, () =>
+		test(`should format Infinity`, (t: test.TestContext) =>
 		{
 			const result = _logFormat(Infinity);
-			expect(result).toBe('Infinity');
+			t.assert.strictEqual(result, 'Infinity');
 		});
 
 		/**
 		 * 測試：快照記錄特殊值結果
 		 */
-		test(`should match snapshot for special values`, () =>
+		test(`should match snapshot for special values`, (t: test.TestContext) =>
 		{
 			const specialValues = [
 				{ explain: '✅ undefined', input: [undefined], expected: 'undefined' },
@@ -215,7 +216,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...sv.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});
@@ -226,34 +227,34 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：%s 格式化應該被正確處理
 		 */
-		test(`should handle %s specifier`, () =>
+		test(`should handle %s specifier`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('Hello %s', 'World');
-			expect(result).toBe('Hello World');
+			t.assert.strictEqual(result, 'Hello World');
 		});
 
 		/**
 		 * 測試：%d 格式化應該被正確處理
 		 */
-		test(`should handle %d specifier`, () =>
+		test(`should handle %d specifier`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('Value: %d', 42);
-			expect(result).toBe('Value: 42');
+			t.assert.strictEqual(result, 'Value: 42');
 		});
 
 		/**
 		 * 測試：%j 格式化應該被正確處理（JSON）
 		 */
-		test(`should handle %j specifier for JSON`, () =>
+		test(`should handle %j specifier for JSON`, (t: test.TestContext) =>
 		{
 			const result = _logFormat('%j', { a: 1 });
-			expect(result).toContain('"a":1');
+			t.assert.ok(result.includes('"a":1'));
 		});
 
 		/**
 		 * 測試：快照記錄格式化標記結果
 		 */
-		test(`should match snapshot for format specifiers`, () =>
+		test(`should match snapshot for format specifiers`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{ explain: '✅ %s 標記 / %s specifier', input: ['Hello %s', 'World'] },
@@ -268,7 +269,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...tc.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});
@@ -279,7 +280,7 @@ describe(`Console Internal - _logFormat`, () =>
 		/**
 		 * 測試：文件化快照 - 記錄完整功能行為
 		 */
-		test(`should document complete behavior`, () =>
+		test(`should document complete behavior`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{
@@ -328,7 +329,7 @@ describe(`Console Internal - _logFormat`, () =>
 				result: _logFormat(...tc.input),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});

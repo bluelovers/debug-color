@@ -1,0 +1,26 @@
+exports[`describe > color._logArgv 1`] = `
+{
+  arr: [
+    '\\x1B[0m\\x1B[35m{ data: { a: 777 } }\\x1B[39m\\x1B[0m'
+  ],
+  name: 'log'
+}
+`;
+
+exports[`describe > console._logArgv 1`] = `
+{
+  arr: [
+    '\\x1B[0m{ data: { a: 777 } }\\x1B[0m'
+  ],
+  name: 'log'
+}
+`;
+
+exports[`describe > console._logArgv 2`] = `
+{
+  arr: [
+    '\\x1B[0m\\x1B[35m{ data: { a: 777 } }\\x1B[39m\\x1B[0m'
+  ],
+  name: 'log'
+}
+`;

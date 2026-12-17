@@ -1,10 +1,13 @@
+/// <reference types="node" />
+import { describe, test } from 'node:test';
+import './helpers/snapshot';
 import { console, Console2 } from '../index';
 
 describe(`describe`, () =>
 {
 	console.enabledColor = true;
 
-	test(`color._logArgv`, () =>
+	test(`color._logArgv`, (t: test.TestContext) =>
 	{
 		let argv = [{
 			data: {
@@ -19,13 +22,13 @@ describe(`describe`, () =>
 		// @ts-ignore
 		let expected = console.magenta._logArgv(argv)
 
-		expect(actual).toStrictEqual(expected);
-		//expect(actual).toBeInstanceOf(Date);
-		expect(actual).toMatchSnapshot();
+		t.assert.deepStrictEqual(actual, expected);
+
+		t.assert.snapshot(actual);
 
 	});
 
-	test(`console._logArgv`, () =>
+	test(`console._logArgv`, (t: test.TestContext) =>
 	{
 		let argv = [{
 			data: {
@@ -43,44 +46,47 @@ describe(`describe`, () =>
 		// @ts-ignore
 		let actual2 = m.magenta._logArgv(argv);
 
-		expect(actual).toStrictEqual(expected);
-		// @ts-ignore
-		expect(actual2).not.toStrictEqual(expected);
+		t.assert.deepStrictEqual(actual, expected);
 
-		expect(actual).toMatchSnapshot();
-		expect(actual2).toMatchSnapshot();
+		t.assert.notDeepStrictEqual(actual2, expected);
+
+		t.assert.snapshot(actual);
+		t.assert.snapshot(actual2);
 
 	});
 
-	test(`log`, () =>
+	test(`log`, (t: test.TestContext) =>
 	{
 		let m = console.magenta;
 		let log = m.log;
 
-		expect(() => log(__filename)).not.toThrow()
+		t.assert.doesNotThrow(() => log(__filename));
 
-		expect(() => log(111)).not.toThrow()
+		t.assert.doesNotThrow(() => log(111));
 
 		log = console.log;
 
-		expect(() => log(222)).not.toThrow()
+		t.assert.doesNotThrow(() => log(222));
 
-		expect(() => console.log.call(m, 333)).not.toThrow()
+		t.assert.doesNotThrow(() => console.log.call(m, 333));
 
-		expect(() => Console2.prototype.log.call(m.green, 444)).not.toThrow()
+		t.assert.doesNotThrow(() => Console2.prototype.log.call(m.green, 444));
 
-		expect(() => log.call(console, 555)).not.toThrow()
+		t.assert.doesNotThrow(() => log.call(console, 555));
 
-		expect(() => console.magenta.log.call(console, 666)).not.toThrow()
+		t.assert.doesNotThrow(() => console.magenta.log.call(console, 666));
 
 	});
 
-	test(`Promise log`, () =>
+	test(`Promise log`, async (t: test.TestContext) =>
 	{
 		let m = console.magenta;
 		let log = m.log;
 
-		expect(Promise.resolve(999).then(log)).resolves.not.toThrow()
+		await t.assert.doesNotThrow(async () =>
+		{
+			await Promise.resolve(999).then(log);
+		});
 
 	});
 

@@ -1,0 +1,1309 @@
+exports[`styleNamesWithoutFn > ansi 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > ansi 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > ansi256 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > ansi256 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > apple 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > apple 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgAnsi 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgAnsi 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgAnsi256 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgAnsi256 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgApple 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgApple 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgBlack 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgBlack 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[40m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgBlackBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgBlackBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[100m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgBlue 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgBlue 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[44m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgBlueBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgBlueBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[104m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgCmyk 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgCmyk 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgCyan 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgCyan 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[46m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgCyanBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgCyanBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[106m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgGreen 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgGreen 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[42m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgGreenBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgGreenBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[102m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgHcg 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgHcg 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgLab 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgLab 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgLch 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgLch 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgMagenta 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgMagenta 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[45m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgMagentaBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgMagentaBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[105m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgRed 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgRed 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[41m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgRedBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgRedBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[101m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgWhite 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgWhite 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[47m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgWhiteBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgWhiteBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[107m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgXyz 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgXyz 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgYellow 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgYellow 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[43m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bgYellowBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bgYellowBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[49m',
+        closeRe: /\\[49m/g,
+        open: '\\x1B[103m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > black 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > black 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[30m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > blue 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > blue 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[34m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > blueBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > blueBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[94m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > bold 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > bold 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[22m',
+        closeRe: /\\[22m/g,
+        open: '\\x1B[1m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > cmyk 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > cmyk 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > cyan 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > cyan 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[36m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > cyanBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > cyanBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[96m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > dim 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > dim 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[22m',
+        closeRe: /\\[22m/g,
+        open: '\\x1B[2m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > gray 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > gray 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[90m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: true,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > green 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > green 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[32m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > greenBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > greenBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[92m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > grey 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > grey 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[90m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: true,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > hcg 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > hcg 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > hidden 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > hidden 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[28m',
+        closeRe: /\\[28m/g,
+        open: '\\x1B[8m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > inverse 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > inverse 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[27m',
+        closeRe: /\\[27m/g,
+        open: '\\x1B[7m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > italic 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > italic 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[23m',
+        closeRe: /\\[23m/g,
+        open: '\\x1B[3m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > lab 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > lab 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > lch 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > lch 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > magenta 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > magenta 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[35m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > magentaBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > magentaBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[95m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > red 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > red 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[31m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > redBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > redBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[91m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > reset 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > reset 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[0m',
+        closeRe: /\\[0m/g,
+        open: '\\x1B[0m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > strikethrough 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > strikethrough 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[29m',
+        closeRe: /\\[29m/g,
+        open: '\\x1B[9m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > underline 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > underline 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[24m',
+        closeRe: /\\[24m/g,
+        open: '\\x1B[4m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > visible 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > visible 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: true,
+    _styles: [],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > white 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > white 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[37m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > whiteBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > whiteBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[97m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > xyz 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > xyz 2`] = `
+{
+  Symbol(chalk): [Function (anonymous)],
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > yellow 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > yellow 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[33m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;
+
+exports[`styleNamesWithoutFn > yellowBright 1`] = `
+'function'
+`;
+
+exports[`styleNamesWithoutFn > yellowBright 2`] = `
+{
+  Symbol(chalk): [Function: builder] {
+    _empty: undefined,
+    _styles: [
+      {
+        close: '\\x1B[39m',
+        closeRe: /\\[39m/g,
+        open: '\\x1B[93m'
+      }
+    ],
+    enabled: [Getter/Setter],
+    hasGrey: false,
+    level: [Getter/Setter]
+  },
+  Symbol(data): {
+    chalkOptions: {},
+    stream: true
+  }
+}
+`;

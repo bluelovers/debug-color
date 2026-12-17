@@ -2,8 +2,9 @@
  * 工具函數模組測試
  */
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { describe, test } from 'node:test';
+import '../helpers/snapshot';
 import { Console2 } from '../..';
 import { createFnChalkByConsole, chalkByConsoleMaybe, createChalkStyleLog, hasConsoleStream, arrayIncludes } from '../../lib/util';
 
@@ -13,25 +14,25 @@ describe(`Util Module`, () =>
 	describe(`chalkByConsoleMaybe`, () =>
 	{
 
-		test(`should return default chalk when no console provided`, () =>
+		test(`should return default chalk when no console provided`, (t: test.TestContext) =>
 		{
 			const result = chalkByConsoleMaybe();
-			expect(result).toBeDefined();
-			expect(typeof result.bold).toBe('function');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result.bold, 'function');
 		});
 
-		test(`should return console chalk when console provided`, () =>
+		test(`should return console chalk when console provided`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const result = chalkByConsoleMaybe(console2);
-			expect(result).toBeDefined();
-			expect(result).toBe(console2.chalk);
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(result, console2.chalk);
 		});
 
-		test(`should match snapshot for default chalk behavior`, () =>
+		test(`should match snapshot for default chalk behavior`, (t: test.TestContext) =>
 		{
 			const result = chalkByConsoleMaybe();
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -39,7 +40,7 @@ describe(`Util Module`, () =>
 	describe(`createFnChalkByConsole`, () =>
 	{
 
-		test(`should create callback function that can access chalk`, () =>
+		test(`should create callback function that can access chalk`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const fn = createFnChalkByConsole(console2);
@@ -49,11 +50,11 @@ describe(`Util Module`, () =>
 				return chalk.green('test');
 			});
 
-			expect(result).toBeDefined();
-			expect(typeof result).toBe('string');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result, 'string');
 		});
 
-		test(`should pass console instance to callback`, () =>
+		test(`should pass console instance to callback`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			let receivedConsole: Console2 | undefined;
@@ -64,10 +65,10 @@ describe(`Util Module`, () =>
 				return chalk.bold('test');
 			});
 
-			expect(receivedConsole).toBe(console2);
+			t.assert.strictEqual(receivedConsole, console2);
 		});
 
-		test(`should match snapshot`, () =>
+		test(`should match snapshot`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const fn = createFnChalkByConsole(console2);
@@ -77,7 +78,7 @@ describe(`Util Module`, () =>
 				return chalk.red('error') + chalk.green('success');
 			});
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -85,19 +86,19 @@ describe(`Util Module`, () =>
 	describe(`createChalkStyleLog`, () =>
 	{
 
-		test(`should throw error for invalid name`, () =>
+		test(`should throw error for invalid name`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 
-			expect(() =>
+			t.assert.throws(() =>
 			{
 				createChalkStyleLog(console2, '');
-			}).toThrow();
+			});
 
-			expect(() =>
+			t.assert.throws(() =>
 			{
 				createChalkStyleLog(console2, 'log');
-			}).toThrow();
+			});
 		});
 
 	});
@@ -105,19 +106,19 @@ describe(`Util Module`, () =>
 	describe(`hasConsoleStream`, () =>
 	{
 
-		test(`should return true for Console2`, () =>
+		test(`should return true for Console2`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
-			expect(hasConsoleStream(console2)).toBe(true);
+			t.assert.strictEqual(hasConsoleStream(console2), true);
 		});
 
-		test(`should return false for plain object`, () =>
+		test(`should return false for plain object`, (t: test.TestContext) =>
 		{
 			const obj = { foo: 'bar' };
-			expect(hasConsoleStream(obj)).toBe(false);
+			t.assert.strictEqual(hasConsoleStream(obj), false);
 		});
 
-		test(`should match snapshot for stream detection`, () =>
+		test(`should match snapshot for stream detection`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const result = {
@@ -126,7 +127,7 @@ describe(`Util Module`, () =>
 				hasStderr: !!console2._stderr,
 			};
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -134,29 +135,29 @@ describe(`Util Module`, () =>
 	describe(`arrayIncludes`, () =>
 	{
 
-		test(`should return true when value exists in array`, () =>
+		test(`should return true when value exists in array`, (t: test.TestContext) =>
 		{
 			const arr = ['a', 'b', 'c'];
-			expect(arrayIncludes(arr, 'b')).toBe(true);
+			t.assert.strictEqual(arrayIncludes(arr, 'b'), true);
 		});
 
-		test(`should return false when value does not exist`, () =>
+		test(`should return false when value does not exist`, (t: test.TestContext) =>
 		{
 			const arr = ['a', 'b', 'c'];
-			expect(arrayIncludes(arr, 'd')).toBe(false);
+			t.assert.strictEqual(arrayIncludes(arr, 'd'), false);
 		});
 
-		test(`should return true for number in number array`, () =>
+		test(`should return true for number in number array`, (t: test.TestContext) =>
 		{
 			const arr = [1, 2, 3];
-			expect(arrayIncludes(arr, 2)).toBe(true);
+			t.assert.strictEqual(arrayIncludes(arr, 2), true);
 		});
 
-		test(`should match snapshot`, () =>
+		test(`should match snapshot`, (t: test.TestContext) =>
 		{
 			const arr = ['foo', 'bar', 'baz'];
-			expect(arrayIncludes(arr, 'bar')).toMatchSnapshot();
-			expect(arrayIncludes(arr, 'qux')).toMatchSnapshot();
+			t.assert.snapshot(arrayIncludes(arr, 'bar'));
+			t.assert.snapshot(arrayIncludes(arr, 'qux'));
 		});
 
 	});

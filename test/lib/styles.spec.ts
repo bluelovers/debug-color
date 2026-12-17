@@ -2,8 +2,9 @@
  * 樣式模組測試
  */
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { describe, test } from 'node:test';
+import '../helpers/snapshot';
 import chalk from 'chalk';
 import { getStyleNamesByChalk, styleNames, styleNamesFn, styleNamesWithoutFn } from '../../lib/styles';
 
@@ -13,19 +14,19 @@ describe(`Styles Module`, () =>
 	describe(`getStyleNamesByChalk`, () =>
 	{
 
-		test(`should return style names from Chalk instance`, () =>
+		test(`should return style names from Chalk instance`, (t: test.TestContext) =>
 		{
 			const result = getStyleNamesByChalk(chalk);
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
-		test(`should return array containing common styles`, () =>
+		test(`should return array containing common styles`, (t: test.TestContext) =>
 		{
 			const result = getStyleNamesByChalk(chalk);
-			expect(result).toContain('bold');
-			expect(result).toContain('italic');
-			expect(result).toContain('red');
-			expect(result).toContain('green');
+			t.assert.ok(result.includes('bold'));
+			t.assert.ok(result.includes('italic'));
+			t.assert.ok(result.includes('red'));
+			t.assert.ok(result.includes('green'));
 		});
 
 	});
@@ -33,15 +34,15 @@ describe(`Styles Module`, () =>
 	describe(`styleNames`, () =>
 	{
 
-		test(`should match snapshot`, () =>
+		test(`should match snapshot`, (t: test.TestContext) =>
 		{
-			expect(styleNames).toMatchSnapshot();
+			t.assert.snapshot(styleNames);
 		});
 
-		test(`should be non-empty array`, () =>
+		test(`should be non-empty array`, (t: test.TestContext) =>
 		{
-			expect(Array.isArray(styleNames)).toBe(true);
-			expect(styleNames.length).toBeGreaterThan(0);
+			t.assert.strictEqual(Array.isArray(styleNames), true);
+			t.assert.ok(styleNames.length > 0);
 		});
 
 	});
@@ -49,16 +50,16 @@ describe(`Styles Module`, () =>
 	describe(`styleNamesFn`, () =>
 	{
 
-		test(`should match snapshot`, () =>
+		test(`should match snapshot`, (t: test.TestContext) =>
 		{
-			expect(styleNamesFn).toMatchSnapshot();
+			t.assert.snapshot(styleNamesFn);
 		});
 
-		test(`should contain function-type styles`, () =>
+		test(`should contain function-type styles`, (t: test.TestContext) =>
 		{
-			expect(styleNamesFn).toContain('rgb');
-			expect(styleNamesFn).toContain('hsl');
-			expect(styleNamesFn).toContain('hex');
+			t.assert.ok(styleNamesFn.includes('rgb'));
+			t.assert.ok(styleNamesFn.includes('hsl'));
+			t.assert.ok(styleNamesFn.includes('hex'));
 		});
 
 	});
@@ -66,21 +67,21 @@ describe(`Styles Module`, () =>
 	describe(`styleNamesWithoutFn`, () =>
 	{
 
-		test(`should match snapshot`, () =>
+		test(`should match snapshot`, (t: test.TestContext) =>
 		{
-			expect(styleNamesWithoutFn).toMatchSnapshot();
+			t.assert.snapshot(styleNamesWithoutFn);
 		});
 
-		test(`should not contain function-type styles`, () =>
+		test(`should not contain function-type styles`, (t: test.TestContext) =>
 		{
-			expect(styleNamesWithoutFn).not.toContain('rgb');
-			expect(styleNamesWithoutFn).not.toContain('hex');
+			t.assert.ok(!styleNamesWithoutFn.includes('rgb'));
+			t.assert.ok(!styleNamesWithoutFn.includes('hex'));
 		});
 
-		test(`should contain non-function styles`, () =>
+		test(`should contain non-function styles`, (t: test.TestContext) =>
 		{
-			expect(styleNamesWithoutFn).toContain('bold');
-			expect(styleNamesWithoutFn).toContain('italic');
+			t.assert.ok(styleNamesWithoutFn.includes('bold'));
+			t.assert.ok(styleNamesWithoutFn.includes('italic'));
 		});
 
 	});

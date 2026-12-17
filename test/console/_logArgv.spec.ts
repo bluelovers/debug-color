@@ -4,12 +4,25 @@
  * 測試 Console2 內部用於處理日誌參數的函數
  */
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { beforeEach, describe, test } from 'node:test';
+import '../helpers/snapshot';
 import { Console2 } from '../..';
 import { SYM_DATA, SYM_CHALK, SYM_CONSOLE } from '../../lib/val';
 import { _logArgv, _logErrorArgv } from '../../lib/console/_logArgv';
 import chalk from 'chalk';
+
+/**
+ * 時間戳內容為執行當下時值，正規化為固定字面值後再快照，避免每次執行皆失敗
+ */
+function _normalizeTimeForSnapshot<T>(value: T): T
+{
+	return JSON.parse(
+		JSON.stringify(value)
+			.replace(/\[\d{2}:\d{2}:\d{2}\.\d{3}\]/g, '[HH:mm:ss.SSS]')
+			.replace(/\[\d{2}:\d{2}\]/g, '[HH:mm]'),
+	);
+}
 
 describe(`Console Internal - _logArgv`, () =>
 {
@@ -31,33 +44,33 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：基本字串參數應該被正確格式化
 		 */
-		test(`should format basic string arguments`, () =>
+		test(`should format basic string arguments`, (t: test.TestContext) =>
 		{
 			const result = _logArgv.call(console2, ['hello world'], 'log', 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 		/**
 		 * 測試：多個參數應該被連接
 		 */
-		test(`should join multiple arguments`, () =>
+		test(`should join multiple arguments`, (t: test.TestContext) =>
 		{
 			const result = _logArgv.call(console2, ['hello', 'world', '!'], 'log', 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 		/**
 		 * 測試：應該返回正確的結構
 		 */
-		test(`should return correct structure with name and arr`, () =>
+		test(`should return correct structure with name and arr`, (t: test.TestContext) =>
 		{
 			const result = _logArgv.call(console2, ['test message'], 'log');
 
-			expect(result).toHaveProperty('name');
-			expect(result).toHaveProperty('arr');
-			expect(Array.isArray(result.arr)).toBe(true);
+			t.assert.ok('name' in result);
+			t.assert.ok('arr' in result);
+			t.assert.strictEqual(Array.isArray(result.arr), true);
 		});
 
 	});
@@ -68,7 +81,7 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：不同的日誌類型應該被正確處理
 		 */
-		test(`should handle different log types`, () =>
+		test(`should handle different log types`, (t: test.TestContext) =>
 		{
 			const logTypes = ['log', 'info', 'debug', 'warn', 'error'];
 			const results = logTypes.map(type => ({
@@ -76,17 +89,17 @@ describe(`Console Internal - _logArgv`, () =>
 				result: _logArgv.call(console2, ['test'], type),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 		/**
 		 * 測試：未知類型應該回退到 failBack
 		 */
-		test(`should fallback to failBack for unknown types`, () =>
+		test(`should fallback to failBack for unknown types`, (t: test.TestContext) =>
 		{
 			const result = _logArgv.call(console2, ['test'], 'unknownType', 'log');
 
-			expect(result.name).toBe('log');
+			t.assert.strictEqual(result.name, 'log');
 		});
 
 	});
@@ -97,7 +110,7 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：啟用時間時應該包含時間戳
 		 */
-		test(`should include timestamp when time is enabled`, () =>
+		test(`should include timestamp when time is enabled`, (t: test.TestContext) =>
 		{
 			const consoleWithTime = new Console2(null, {
 				time: true,
@@ -105,14 +118,14 @@ describe(`Console Internal - _logArgv`, () =>
 
 			const result = _logArgv.call(consoleWithTime, ['test message'], 'log');
 
-			expect(result.arr.length).toBeGreaterThan(1);
-			expect(result).toMatchSnapshot();
+			t.assert.ok(result.arr.length > 1);
+			t.assert.snapshot(_normalizeTimeForSnapshot(result));
 		});
 
 		/**
 		 * 測試：自訂時間格式應該被應用
 		 */
-		test(`should apply custom time format`, () =>
+		test(`should apply custom time format`, (t: test.TestContext) =>
 		{
 			const consoleWithTime = new Console2(null, {
 				time: true,
@@ -121,7 +134,7 @@ describe(`Console Internal - _logArgv`, () =>
 
 			const result = _logArgv.call(consoleWithTime, ['test'], 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(_normalizeTimeForSnapshot(result));
 		});
 
 	});
@@ -132,7 +145,7 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：啟用標籤時應該包含標籤
 		 */
-		test(`should include label when label is enabled`, () =>
+		test(`should include label when label is enabled`, (t: test.TestContext) =>
 		{
 			const consoleWithLabel = new Console2(null, {
 				label: true,
@@ -140,13 +153,13 @@ describe(`Console Internal - _logArgv`, () =>
 
 			const result = _logArgv.call(consoleWithLabel, ['test'], 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 		/**
 		 * 測試：標籤陣列應該只對指定類型生效
 		 */
-		test(`should apply label array only to specified types`, () =>
+		test(`should apply label array only to specified types`, (t: test.TestContext) =>
 		{
 			const consoleWithLabel = new Console2(null, {
 				label: ['log', 'info'],
@@ -155,8 +168,8 @@ describe(`Console Internal - _logArgv`, () =>
 			const logResult = _logArgv.call(consoleWithLabel, ['test'], 'log');
 			const errorResult = _logArgv.call(consoleWithLabel, ['test'], 'error');
 
-			expect(logResult.arr.length).toBeGreaterThan(1);
-			expect(errorResult.arr.length).toBe(1);
+			t.assert.ok(logResult.arr.length > 1);
+			t.assert.strictEqual(errorResult.arr.length, 1);
 		});
 
 	});
@@ -167,7 +180,7 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：自訂顏色應該被應用
 		 */
-		test(`should apply custom colors`, () =>
+		test(`should apply custom colors`, (t: test.TestContext) =>
 		{
 			const consoleWithColor = new Console2(null, {
 				colors: {
@@ -179,13 +192,13 @@ describe(`Console Internal - _logArgv`, () =>
 
 			const result = _logArgv.call(consoleWithColor, ['test'], 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 		/**
 		 * 測試：字串顏色應該被轉換為 Chalk 函數
 		 */
-		test(`should convert string color to Chalk function`, () =>
+		test(`should convert string color to Chalk function`, (t: test.TestContext) =>
 		{
 			const consoleWithColor = new Console2(null, {
 				colors: {
@@ -195,7 +208,7 @@ describe(`Console Internal - _logArgv`, () =>
 
 			const result = _logArgv.call(consoleWithColor, ['test'], 'log');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -206,7 +219,7 @@ describe(`Console Internal - _logArgv`, () =>
 		/**
 		 * 測試：文件化快照 - 記錄各種配置下的行為
 		 */
-		test(`should document various configurations`, () =>
+		test(`should document various configurations`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{
@@ -284,7 +297,7 @@ describe(`Console Internal - _logArgv`, () =>
 				};
 			});
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(_normalizeTimeForSnapshot(results));
 		});
 
 	});
@@ -311,32 +324,32 @@ describe(`Console Internal - _logErrorArgv`, () =>
 		/**
 		 * 測試：基本行為應該與 _logArgv 相同
 		 */
-		test(`should have same behavior as _logArgv`, () =>
+		test(`should have same behavior as _logArgv`, (t: test.TestContext) =>
 		{
 			const result = _logErrorArgv.call(console2, ['error message'], 'error', 'error');
 
-			expect(result).toHaveProperty('name');
-			expect(result).toHaveProperty('arr');
+			t.assert.ok('name' in result);
+			t.assert.ok('arr' in result);
 		});
 
 		/**
 		 * 測試：預設應該使用 error 作為方法名
 		 */
-		test(`should use error as default method name`, () =>
+		test(`should use error as default method name`, (t: test.TestContext) =>
 		{
 			const result = _logErrorArgv.call(console2, ['test']);
 
-			expect(result.name).toBe('error');
+			t.assert.strictEqual(result.name, 'error');
 		});
 
 		/**
 		 * 測試：快照記錄錯誤日誌結果
 		 */
-		test(`should match snapshot for error log`, () =>
+		test(`should match snapshot for error log`, (t: test.TestContext) =>
 		{
 			const result = _logErrorArgv.call(console2, ['error occurred'], 'error');
 
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -347,11 +360,11 @@ describe(`Console Internal - _logErrorArgv`, () =>
 		/**
 		 * 測試：自訂 failBack 應該被正確應用
 		 */
-		test(`should apply custom failBack`, () =>
+		test(`should apply custom failBack`, (t: test.TestContext) =>
 		{
 			const result = _logErrorArgv.call(console2, ['test'], 'nonExistent', 'warn');
 
-			expect(result.name).toBe('warn');
+			t.assert.strictEqual(result.name, 'warn');
 		});
 
 	});
@@ -362,7 +375,7 @@ describe(`Console Internal - _logErrorArgv`, () =>
 		/**
 		 * 測試：文件化快照 - 記錄錯誤處理行為
 		 */
-		test(`should document error handling behavior`, () =>
+		test(`should document error handling behavior`, (t: test.TestContext) =>
 		{
 			const testCases = [
 				{
@@ -400,7 +413,7 @@ describe(`Console Internal - _logErrorArgv`, () =>
 				),
 			}));
 
-			expect(results).toMatchSnapshot();
+			t.assert.snapshot(results);
 		});
 
 	});

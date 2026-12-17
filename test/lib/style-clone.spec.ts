@@ -5,8 +5,9 @@
  */
 //@noUnusedParameters:false
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { describe, test } from 'node:test';
+import '../helpers/snapshot';
 import chalk, { Chalk } from 'chalk';
 import { Console2, console as console2 } from '../../';
 import { _chalkByConsoleMaybeCore } from '../../lib/util';
@@ -28,31 +29,31 @@ describe(`style-clone`, () =>
 	describe(`_cloneConsole`, () =>
 	{
 
-		test(`should clone Console2 instance`, () =>
+		test(`should clone Console2 instance`, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const clone = _cloneConsole(consoleRed);
 
-			expect(clone).toBeDefined();
-			expect(typeof clone).toBe('function');
-			expect(clone).not.toBe(consoleRed);
+			t.assert.notStrictEqual(clone, undefined);
+			t.assert.strictEqual(typeof clone, 'function');
+			t.assert.notStrictEqual(clone, consoleRed);
 		});
 
-		test.skip(`should preserve console symbol`, () =>
+		test(`should preserve console symbol`, { skip: true }, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const clone = _cloneConsole(consoleRed);
 
 			// @ts-ignore
-			expect(clone._console).toBeDefined();
+			t.assert.notStrictEqual(clone._console, undefined);
 		});
 
-		test.skip(`should allow calling with string`, () =>
+		test(`should allow calling with string`, { skip: true }, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const clone = _cloneConsole(consoleRed);
 
-			expect(clone('test')).toBeUndefined();
+			t.assert.strictEqual(clone('test'), undefined);
 		});
 
 	});
@@ -60,28 +61,28 @@ describe(`style-clone`, () =>
 	describe(`_cloneChalk2`, () =>
 	{
 
-		test(`should clone chalk instance with styles`, () =>
+		test(`should clone chalk instance with styles`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
-			expect(cloned).toBeDefined();
-			expect(cloned).not.toBe(sourceChalk);
-			expect(typeof cloned).toBe('function');
+			t.assert.notStrictEqual(cloned, undefined);
+			t.assert.notStrictEqual(cloned, sourceChalk);
+			t.assert.strictEqual(typeof cloned, 'function');
 		});
 
-		test(`should preserve styles after clone`, () =>
+		test(`should preserve styles after clone`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red.bold;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
 			// @ts-ignore
-			expect(cloned._styles).toBeDefined();
+			t.assert.notStrictEqual(cloned._styles, undefined);
 			// @ts-ignore
-			expect(cloned._styles.length).toBeGreaterThan(0);
+			t.assert.ok(cloned._styles.length > 0);
 		});
 
-		test(`should have same _styles content as original`, () =>
+		test(`should have same _styles content as original`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red.bold.italic;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
@@ -91,20 +92,20 @@ describe(`style-clone`, () =>
 			// @ts-ignore
 			const clonedStyles = cloned._styles;
 
-			expect(clonedStyles.length).toBe(originalStyles.length);
-			expect(JSON.stringify(clonedStyles)).toBe(JSON.stringify(originalStyles));
+			t.assert.strictEqual(clonedStyles.length, originalStyles.length);
+			t.assert.strictEqual(JSON.stringify(clonedStyles), JSON.stringify(originalStyles));
 		});
 
-		test(`should NOT share _styles array reference with original`, () =>
+		test(`should NOT share _styles array reference with original`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
 			// @ts-ignore
-			expect(cloned._styles).not.toBe(sourceChalk._styles);
+			t.assert.notStrictEqual(cloned._styles, sourceChalk._styles);
 		});
 
-		test(`modifying cloned _styles should NOT affect original`, () =>
+		test(`modifying cloned _styles should NOT affect original`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red.bold;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
@@ -129,57 +130,57 @@ describe(`style-clone`, () =>
 			 * 驗證原始的 styles 內容沒有被修改（不是只檢查長度）
 			 */
 			// @ts-ignore
-			expect(JSON.stringify(sourceChalk._styles)).toBe(originalStylesJson);
+			t.assert.strictEqual(JSON.stringify(sourceChalk._styles), originalStylesJson);
 			/**
 			 * 驗證 clone 的 styles 已經改變
 			 */
 			// @ts-ignore
-			expect(cloned._styles.length).toBe(sourceChalk._styles.length + 1);
+			t.assert.strictEqual(cloned._styles.length, sourceChalk._styles.length + 1);
 		});
 
-		test(`should clone and allow chaining`, () =>
+		test(`should clone and allow chaining`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.bgBlue.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
 			// @ts-ignore
 			const result = cloned('test');
-			expect(result).toBeDefined();
-			expect(typeof result).toBe('string');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result, 'string');
 		});
 
-		test(`should allow adding new styles to cloned chalk`, () =>
+		test(`should allow adding new styles to cloned chalk`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
 			// @ts-ignore
 			const styled = cloned.bold;
-			expect(styled).toBeDefined();
+			t.assert.notStrictEqual(styled, undefined);
 		});
 
-		test(`should match snapshot for simple clone`, () =>
+		test(`should match snapshot for simple clone`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
-			expect(cloned('hello')).toMatchSnapshot();
+			t.assert.snapshot(cloned('hello'));
 		});
 
-		test(`should match snapshot for chained clone`, () =>
+		test(`should match snapshot for chained clone`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.red.bold.italic;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
-			expect(cloned('hello')).toMatchSnapshot();
+			t.assert.snapshot(cloned('hello'));
 		});
 
-		test(`should match snapshot for background styles`, () =>
+		test(`should match snapshot for background styles`, (t: test.TestContext) =>
 		{
 			const sourceChalk = chalk.bgBlue.red;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
-			expect(cloned('hello')).toMatchSnapshot();
+			t.assert.snapshot(cloned('hello'));
 		});
 
 	});
@@ -187,38 +188,38 @@ describe(`style-clone`, () =>
 	describe(`_consoleStyleMerge`, () =>
 	{
 
-		test(`should merge single style`, () =>
+		test(`should merge single style`, (t: test.TestContext) =>
 		{
 			const result = _consoleStyleMerge(console2.red);
 
-			expect(result).toBeDefined();
+			t.assert.notStrictEqual(result, undefined);
 		});
 
-		test(`should merge multiple styles`, () =>
+		test(`should merge multiple styles`, (t: test.TestContext) =>
 		{
 			const result = _consoleStyleMerge(console2.red, console2.bold);
 
-			expect(result).toBeDefined();
+			t.assert.notStrictEqual(result, undefined);
 		});
 
-		test(`should throw error for empty styles`, () =>
+		test(`should throw error for empty styles`, (t: test.TestContext) =>
 		{
-			expect(() => _consoleStyleMerge()).toThrow();
+			t.assert.throws(() => _consoleStyleMerge());
 		});
 
-		test.skip(`should return same instance for single style`, () =>
+		test(`should return same instance for single style`, { skip: true }, (t: test.TestContext) =>
 		{
 			const result = _consoleStyleMerge(console2.red);
 
-			expect(result).toBe(console2.red);
+			t.assert.strictEqual(result, console2.red);
 		});
 
-		test(`should apply styles in order`, () =>
+		test(`should apply styles in order`, (t: test.TestContext) =>
 		{
 			const merged = _consoleStyleMerge(console2.bgBlue, console2.red);
 
 			const result = merged('test');
-			expect(result).toMatchSnapshot();
+			t.assert.snapshot(result);
 		});
 
 	});
@@ -226,39 +227,39 @@ describe(`style-clone`, () =>
 	describe(`_isChalkSameStyle`, () =>
 	{
 
-		test(`should return true for same styles`, () =>
+		test(`should return true for same styles`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.red;
 
-			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
+			t.assert.strictEqual(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), true);
 		});
 
-		test(`should return false for different styles`, () =>
+		test(`should return false for different styles`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.blue;
 
-			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
+			t.assert.strictEqual(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), false);
 		});
 
-		test(`should return true for identical chained styles`, () =>
+		test(`should return true for identical chained styles`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red.bold;
 			const chalk2 = chalk.red.bold;
 
-			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
+			t.assert.strictEqual(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), true);
 		});
 
-		test(`should return false for different chained styles`, () =>
+		test(`should return false for different chained styles`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red.bold;
 			const chalk2 = chalk.red.italic;
 
-			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
+			t.assert.strictEqual(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), false);
 		});
 
-		test(`should return false for different style order`, () =>
+		test(`should return false for different style order`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.bold.red;
 			const chalk2 = chalk.red.bold;
@@ -266,7 +267,7 @@ describe(`style-clone`, () =>
 			/**
 			 * 不同的順序應該有不同的樣式
 			 */
-			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
+			t.assert.strictEqual(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), false);
 		});
 
 	});
@@ -274,22 +275,22 @@ describe(`style-clone`, () =>
 	describe(`_isChalkSameStyleLazy`, () =>
 	{
 
-		test(`should work with Console2 instances`, () =>
+		test(`should work with Console2 instances`, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const cloned = _cloneChalk2(_chalkByConsoleMaybeCore(consoleRed));
 
 			const merged = _consoleStyleMerge(console2.bgBlue, console2.red);
 
-			expect(_isChalkSameStyleLazy(cloned, merged)).toBeDefined();
+			t.assert.notStrictEqual(_isChalkSameStyleLazy(cloned, merged), undefined);
 		});
 
-		test(`should work with chalk instances`, () =>
+		test(`should work with chalk instances`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.red;
 
-			expect(_isChalkSameStyleLazy(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
+			t.assert.strictEqual(_isChalkSameStyleLazy(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), true);
 		});
 
 	});
@@ -297,7 +298,7 @@ describe(`style-clone`, () =>
 	describe(`_isChalkSame`, () =>
 	{
 
-		test(`should compare level, enabled, hasGrey and styles`, () =>
+		test(`should compare level, enabled, hasGrey and styles`, (t: test.TestContext) =>
 		{
 			/**
 			 * 使用帶有樣式的 chalk 實例
@@ -308,15 +309,15 @@ describe(`style-clone`, () =>
 			/**
 			 * 相同的樣式應該相等
 			 */
-			expect(_isChalkSame(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
+			t.assert.strictEqual(_isChalkSame(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), true);
 		});
 
-		test(`should return false for different styles`, () =>
+		test(`should return false for different styles`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.blue;
 
-			expect(_isChalkSame(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
+			t.assert.strictEqual(_isChalkSame(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), false);
 		});
 
 	});
@@ -324,20 +325,20 @@ describe(`style-clone`, () =>
 	describe(`_isChalkSameLazy`, () =>
 	{
 
-		test(`should work with Console2`, () =>
+		test(`should work with Console2`, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const chalkRed = _chalkByConsoleMaybeCore(consoleRed);
 
-			expect(_isChalkSameLazy(consoleRed, chalkRed)).toBeDefined();
+			t.assert.notStrictEqual(_isChalkSameLazy(consoleRed, chalkRed), undefined);
 		});
 
-		test(`should work with chalk`, () =>
+		test(`should work with chalk`, (t: test.TestContext) =>
 		{
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.red;
 
-			expect(_isChalkSameLazy(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
+			t.assert.strictEqual(_isChalkSameLazy(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime), true);
 		});
 
 	});
@@ -345,24 +346,24 @@ describe(`style-clone`, () =>
 	describe(`_applyChalkStyleCore2`, () =>
 	{
 
-		test(`should apply styles from source to target`, () =>
+		test(`should apply styles from source to target`, (t: test.TestContext) =>
 		{
 			const target = chalk.green;
 			const source = chalk.red.bold;
 
 			const result = _applyChalkStyleCore2(target as IChalkRuntime, source as IChalkRuntime);
 
-			expect(result).toBeDefined();
+			t.assert.notStrictEqual(result, undefined);
 		});
 
-		test(`should preserve target styles when source has no styles`, () =>
+		test(`should preserve target styles when source has no styles`, (t: test.TestContext) =>
 		{
 			const target = chalk.green;
 			const source = chalk;
 
 			const result = _applyChalkStyleCore2(target as IChalkRuntime, source as IChalkRuntime);
 
-			expect(result).toBeDefined();
+			t.assert.notStrictEqual(result, undefined);
 		});
 
 	});
@@ -370,23 +371,23 @@ describe(`style-clone`, () =>
 	describe(`integration`, () =>
 	{
 
-		test(`clone chalk and use with Console2`, () =>
+		test(`clone chalk and use with Console2`, (t: test.TestContext) =>
 		{
 			const consoleRed = console2.red;
 			const chalkRed = _chalkByConsoleMaybeCore(consoleRed);
 
 			const clonedChalk = _cloneChalk2(chalkRed);
 
-			expect(clonedChalk('test')).toBeDefined();
+			t.assert.notStrictEqual(clonedChalk('test'), undefined);
 		});
 
-		test(`merge styles and compare with original`, () =>
+		test(`merge styles and compare with original`, (t: test.TestContext) =>
 		{
 			const merged = _consoleStyleMerge(console2.bgBlue, console2.red);
 
 			const mergedChalk = _chalkByConsoleMaybeCore(merged);
 
-			expect(mergedChalk).toBeDefined();
+			t.assert.notStrictEqual(mergedChalk, undefined);
 
 			/**
 			 * 與直接的 chalk 比較
@@ -394,7 +395,7 @@ describe(`style-clone`, () =>
 			const directChalk = chalk.bgBlue.red;
 			const isSame = _isChalkSameStyle(mergedChalk as IChalkRuntime, directChalk as IChalkRuntime);
 
-			expect(typeof isSame).toBe('boolean');
+			t.assert.strictEqual(typeof isSame, 'boolean');
 		});
 
 	});

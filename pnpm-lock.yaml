@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@lazy-assert/node-snapshot-serializers':
+        specifier: ^1.0.11
+        version: 1.0.11(ts-toolbelt@9.6.0)
       '@types/luxon':
         specifier: ^3.7.6
         version: 3.7.6
@@ -369,6 +372,9 @@ packages:
   '@lazy-array/util-unique@1.0.9':
     resolution: {integrity: sha512-Wx8hBIkjIXCPKBfoLjXzlwktdlMA84qrSDE7xE0QLGRWGGbInl9+ZIWpy0Ny0tdL6S1qsT9P8ccqHuGsQ3tq2Q==}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.11':
+    resolution: {integrity: sha512-nJ4oR++Rr9az8jpvDqrebOXQSD2JKbXskDpHrfdMkKDrHdmxpirw/HfNYQQpIVTIHzzx0tvGGvmRULkgbo2ycw==}
+
   '@lazy-node/semver-part@1.0.34':
     resolution: {integrity: sha512-l2oTvIRsCisWv0wosI14LGi1ZKP8RfFxs3XFz5cMuLQCAWlpoxEZVhjeGHaUiS2xwTasTqxJA26fyjc+FsGCIA==}
 
@@ -699,6 +705,9 @@ packages:
 
   argparse@1.0.10:
     resolution: {integrity: sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==}
+
+  array-chunk-split@2.0.19:
+    resolution: {integrity: sha512-7I/xE4kHkg64Ddg1yoQayt2C1beqP/Z0th8fRwHieCAsLyfpdExQYpMrSLSHt9LIw0/fMOyLVkqGGMsql+CSfg==}
 
   array-hyper-unique@2.1.10:
     resolution: {integrity: sha512-FDegHNf6erq/dy+SbWjd47FJxt96Zyh3AlVt77VbZyjVnVpgb9aVdLBV3VxrDQeEtgTRG8Q72qCM9ngl1X4XDQ==}
@@ -2139,6 +2148,14 @@ snapshots:
 
   '@lazy-array/util-unique@1.0.9': {}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.11(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@types/node': 26.6.12
+      array-chunk-split: 2.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.28(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
+
   '@lazy-node/semver-part@1.0.34':
     dependencies:
       semver: 7.8.6
@@ -2441,6 +2458,12 @@ snapshots:
   argparse@1.0.10:
     dependencies:
       sprintf-js: 1.0.3
+
+  array-chunk-split@2.0.19(ts-toolbelt@9.6.0):
+    dependencies:
+      ts-type: 3.0.28(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   array-hyper-unique@2.1.10(ts-toolbelt@9.6.0):
     dependencies:

@@ -4,8 +4,9 @@
  * 驗證 docs/functions-api.md 中所有範例的正確性
  */
 /// <reference types="node" />
-/// <reference types="jest" />
 
+import { describe, test } from 'node:test';
+import './helpers/snapshot';
 import chalk from 'chalk';
 import { Console2 } from '../';
 
@@ -64,25 +65,25 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`getStyleNamesByChalk`, () =>
 	{
 
-		test(`should return array of style names from Chalk instance`, () =>
+		test(`should return array of style names from Chalk instance`, (t: test.TestContext) =>
 		{
 			const names = getStyleNamesByChalk(chalk);
-			expect(Array.isArray(names)).toBe(true);
-			expect(names.length).toBeGreaterThan(0);
+			t.assert.strictEqual(Array.isArray(names), true);
+			t.assert.ok(names.length > 0);
 		});
 
-		test(`should include common chalk styles like bold, italic, underline`, () =>
+		test(`should include common chalk styles like bold, italic, underline`, (t: test.TestContext) =>
 		{
 			const names = getStyleNamesByChalk(chalk);
-			expect(names).toContain('bold');
-			expect(names).toContain('italic');
-			expect(names).toContain('underline');
+			t.assert.ok(names.includes('bold'));
+			t.assert.ok(names.includes('italic'));
+			t.assert.ok(names.includes('underline'));
 		});
 
-		test(`should match snapshot of available styles`, () =>
+		test(`should match snapshot of available styles`, (t: test.TestContext) =>
 		{
 			const names = getStyleNamesByChalk(chalk);
-			expect(names).toMatchSnapshot();
+			t.assert.snapshot(names);
 		});
 
 	});
@@ -90,24 +91,24 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`styleNames constants`, () =>
 	{
 
-		test(`styleNames should be an array`, () =>
+		test(`styleNames should be an array`, (t: test.TestContext) =>
 		{
-			expect(Array.isArray(styleNames)).toBe(true);
+			t.assert.strictEqual(Array.isArray(styleNames), true);
 		});
 
-		test(`styleNamesFn should contain styles that need parameters (rgb, hex, hsl)`, () =>
+		test(`styleNamesFn should contain styles that need parameters (rgb, hex, hsl)`, (t: test.TestContext) =>
 		{
-			expect(Array.isArray(styleNamesFn)).toBe(true);
-			expect(styleNamesFn).toContain('rgb');
-			expect(styleNamesFn).toContain('hex');
-			expect(styleNamesFn).toContain('hsl');
+			t.assert.strictEqual(Array.isArray(styleNamesFn), true);
+			t.assert.ok(styleNamesFn.includes('rgb'));
+			t.assert.ok(styleNamesFn.includes('hex'));
+			t.assert.ok(styleNamesFn.includes('hsl'));
 		});
 
-		test(`styleNamesWithoutFn should contain styles that don't need parameters`, () =>
+		test(`styleNamesWithoutFn should contain styles that don't need parameters`, (t: test.TestContext) =>
 		{
-			expect(Array.isArray(styleNamesWithoutFn)).toBe(true);
-			expect(styleNamesWithoutFn).toContain('bold');
-			expect(styleNamesWithoutFn).toContain('italic');
+			t.assert.strictEqual(Array.isArray(styleNamesWithoutFn), true);
+			t.assert.ok(styleNamesWithoutFn.includes('bold'));
+			t.assert.ok(styleNamesWithoutFn.includes('italic'));
 		});
 
 	});
@@ -115,19 +116,19 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`chalkByConsoleMaybe`, () =>
 	{
 
-		test(`should return default chalk when no console provided`, () =>
+		test(`should return default chalk when no console provided`, (t: test.TestContext) =>
 		{
 			const result = chalkByConsoleMaybe();
-			expect(result).toBeDefined();
-			expect(typeof result.bold).toBe('function');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result.bold, 'function');
 		});
 
-		test(`should return console chalk when console provided`, () =>
+		test(`should return console chalk when console provided`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const result = chalkByConsoleMaybe(console2);
-			expect(result).toBeDefined();
-			expect(result).toBe(console2.chalk);
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(result, console2.chalk);
 		});
 
 	});
@@ -135,7 +136,7 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`createFnChalkByConsole`, () =>
 	{
 
-		test(`should create callback function that can access chalk`, () =>
+		test(`should create callback function that can access chalk`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			const fn = createFnChalkByConsole(console2);
@@ -145,11 +146,11 @@ describe(`Debug-Color Functions API`, () =>
 				return chalkInstance.red('Hello World');
 			});
 
-			expect(result).toBeDefined();
-			expect(typeof result).toBe('string');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result, 'string');
 		});
 
-		test(`should pass console instance to callback`, () =>
+		test(`should pass console instance to callback`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 			let receivedConsole: Console2 | undefined;
@@ -160,7 +161,7 @@ describe(`Debug-Color Functions API`, () =>
 				return chalkInstance.bold('test');
 			});
 
-			expect(receivedConsole).toBe(console2);
+			t.assert.strictEqual(receivedConsole, console2);
 		});
 
 	});
@@ -170,26 +171,26 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`fillProperty`, () =>
 	{
 
-		test(`should fill missing console methods with default values`, () =>
+		test(`should fill missing console methods with default values`, (t: test.TestContext) =>
 		{
 			const result = fillProperty();
-			expect(result).toBeDefined();
-			expect(typeof result.log).toBe('function');
-			expect(typeof result.error).toBe('function');
-			expect(typeof result.warn).toBe('function');
+			t.assert.notStrictEqual(result, undefined);
+			t.assert.strictEqual(typeof result.log, 'function');
+			t.assert.strictEqual(typeof result.error, 'function');
+			t.assert.strictEqual(typeof result.warn, 'function');
 		});
 
-		test(`should fill into target object when provided`, () =>
+		test(`should fill into target object when provided`, (t: test.TestContext) =>
 		{
 			const myConsole = {} as any;
 			const result = fillProperty(myConsole);
-			expect(result).toBe(myConsole);
-			expect(typeof result.log).toBe('function');
+			t.assert.strictEqual(result, myConsole);
+			t.assert.strictEqual(typeof result.log, 'function');
 		});
 
-		test(`should use custom function for specified methods`, () =>
+		test(`should use custom function for specified methods`, (t: test.TestContext) =>
 		{
-			const customLog = jest.fn();
+			const customLog = t.mock.fn();
 			const myConsole = {} as any;
 			fillProperty(myConsole, ['log', 'error'], customLog);
 
@@ -197,7 +198,7 @@ describe(`Debug-Color Functions API`, () =>
 			 * 調用已填充的方法
 			 */
 			myConsole.log('test message');
-			expect(customLog).toHaveBeenCalledWith('test message');
+			t.assert.deepStrictEqual(customLog.mock.calls[0].arguments, ['test message']);
 		});
 
 	});
@@ -205,36 +206,36 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`method classification constants`, () =>
 	{
 
-		test(`methods_stdout should contain debug, info, log`, () =>
+		test(`methods_stdout should contain debug, info, log`, (t: test.TestContext) =>
 		{
-			expect(methods_stdout).toContain('debug');
-			expect(methods_stdout).toContain('info');
-			expect(methods_stdout).toContain('log');
+			t.assert.ok(methods_stdout.includes('debug'));
+			t.assert.ok(methods_stdout.includes('info'));
+			t.assert.ok(methods_stdout.includes('log'));
 		});
 
-		test(`methods_stderr should contain assert, error, trace, warn, exception`, () =>
+		test(`methods_stderr should contain assert, error, trace, warn, exception`, (t: test.TestContext) =>
 		{
-			expect(methods_stderr).toContain('error');
-			expect(methods_stderr).toContain('warn');
+			t.assert.ok(methods_stderr.includes('error'));
+			t.assert.ok(methods_stderr.includes('warn'));
 		});
 
-		test(`methods_output should contain table, dir, dirxml`, () =>
+		test(`methods_output should contain table, dir, dirxml`, (t: test.TestContext) =>
 		{
-			expect(methods_output).toContain('table');
-			expect(methods_output).toContain('dir');
+			t.assert.ok(methods_output.includes('table'));
+			t.assert.ok(methods_output.includes('dir'));
 		});
 
-		test(`methods_other should contain clear, group, time, count`, () =>
+		test(`methods_other should contain clear, group, time, count`, (t: test.TestContext) =>
 		{
-			expect(methods_other).toContain('clear');
-			expect(methods_other).toContain('group');
-			expect(methods_other).toContain('time');
+			t.assert.ok(methods_other.includes('clear'));
+			t.assert.ok(methods_other.includes('group'));
+			t.assert.ok(methods_other.includes('time'));
 		});
 
-		test(`methods should be a combination of all methods`, () =>
+		test(`methods should be a combination of all methods`, (t: test.TestContext) =>
 		{
-			expect(Array.isArray(methods)).toBe(true);
-			expect(methods.length).toBeGreaterThan(0);
+			t.assert.strictEqual(Array.isArray(methods), true);
+			t.assert.ok(methods.length > 0);
 		});
 
 	});
@@ -244,13 +245,13 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_log`, () =>
 	{
 
-		test(`should not output when debug is disabled`, () =>
+		test(`should not output when debug is disabled`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: false,
 			}) as any;
 
-			const mockLogArgv = jest.fn();
+			const mockLogArgv = t.mock.fn();
 			console2._logArgv = mockLogArgv;
 
 			console2._log('log', ['Hello World']);
@@ -258,7 +259,7 @@ describe(`Debug-Color Functions API`, () =>
 			/**
 			 * 停用時不應調用 _logArgv
 			 */
-			expect(mockLogArgv).not.toHaveBeenCalled();
+			t.assert.strictEqual(mockLogArgv.mock.callCount(), 0);
 		});
 
 	});
@@ -266,7 +267,7 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_logArgv`, () =>
 	{
 
-		test(`should format log arguments and return formatted result`, () =>
+		test(`should format log arguments and return formatted result`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -274,12 +275,12 @@ describe(`Debug-Color Functions API`, () =>
 
 			const result = console2._logArgv(['Hello World'], 'log', 'log');
 
-			expect(result).toHaveProperty('name');
-			expect(result).toHaveProperty('arr');
-			expect(Array.isArray(result.arr)).toBe(true);
+			t.assert.ok('name' in result);
+			t.assert.ok('arr' in result);
+			t.assert.strictEqual(Array.isArray(result.arr), true);
 		});
 
-		test(`should use failBack when target method doesn't exist`, () =>
+		test(`should use failBack when target method doesn't exist`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -287,7 +288,7 @@ describe(`Debug-Color Functions API`, () =>
 
 			const result = console2._logArgv(['test'], 'nonExistentMethod', 'log');
 
-			expect(result.name).toBe('log');
+			t.assert.strictEqual(result.name, 'log');
 		});
 
 	});
@@ -295,18 +296,18 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_logErrorArgv`, () =>
 	{
 
-		test(`should use error as default method name`, () =>
+		test(`should use error as default method name`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
 			}) as any;
 
-			const mockLogArgv = jest.fn().mockReturnValue({ name: 'error', arr: ['Error message'] });
+			const mockLogArgv = t.mock.fn(() => ({ name: 'error', arr: ['Error message'] }));
 			console2._logArgv = mockLogArgv;
 
 			const result = console2._logErrorArgv(['Error message']);
 
-			expect(mockLogArgv).toHaveBeenCalledWith(['Error message'], 'error', 'error');
+			t.assert.deepStrictEqual(mockLogArgv.mock.calls[0].arguments, [['Error message'], 'error', 'error']);
 		});
 
 	});
@@ -314,7 +315,7 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_logFormat`, () =>
 	{
 
-		test(`should format log output with timestamp and label when enabled`, () =>
+		test(`should format log output with timestamp and label when enabled`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -324,11 +325,11 @@ describe(`Debug-Color Functions API`, () =>
 
 			const formatted = console2._logFormat('test message', 'log');
 
-			expect(formatted).toBeDefined();
-			expect(typeof formatted).toBe('string');
+			t.assert.notStrictEqual(formatted, undefined);
+			t.assert.strictEqual(typeof formatted, 'string');
 		});
 
-		test(`should apply color to message when color is configured`, () =>
+		test(`should apply color to message when color is configured`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -339,7 +340,7 @@ describe(`Debug-Color Functions API`, () =>
 
 			const formatted = console2._logFormat('test message', 'log');
 
-			expect(formatted).toBeDefined();
+			t.assert.notStrictEqual(formatted, undefined);
 		});
 
 	});
@@ -349,7 +350,7 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_time`, () =>
 	{
 
-		test(`should format timestamp based on timeFormat option`, () =>
+		test(`should format timestamp based on timeFormat option`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -359,11 +360,11 @@ describe(`Debug-Color Functions API`, () =>
 
 			const formatted = console2._time();
 
-			expect(formatted).toBeDefined();
-			expect(typeof formatted).toBe('string');
+			t.assert.notStrictEqual(formatted, undefined);
+			t.assert.strictEqual(typeof formatted, 'string');
 		});
 
-		test(`should return empty string when time is false`, () =>
+		test(`should return empty string when time is false`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null, {
 				enabled: true,
@@ -375,7 +376,7 @@ describe(`Debug-Color Functions API`, () =>
 			/**
 			 * 時間設為 false 時，可能回傳空值或不套用時間戳
 			 */
-			expect(formatted).toBeDefined();
+			t.assert.notStrictEqual(formatted, undefined);
 		});
 
 	});
@@ -385,7 +386,7 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`setBindThis`, () =>
 	{
 
-		test(`should bind methods to target object`, () =>
+		test(`should bind methods to target object`, (t: test.TestContext) =>
 		{
 			const sayHello = function(this: any) {
 				return `Hello, ${this.name}`;
@@ -400,7 +401,7 @@ describe(`Debug-Color Functions API`, () =>
 			/**
 			 * 綁定後調用函式時，會以目標物件作為 `this`
 			 */
-			expect(bound[SYM_THIS]).toBe(target);
+			t.assert.strictEqual(bound[SYM_THIS], target);
 		});
 
 	});
@@ -408,15 +409,15 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`bindBaseMethods`, () =>
 	{
 
-		test(`should bind all base methods to Console2 instance`, () =>
+		test(`should bind all base methods to Console2 instance`, (t: test.TestContext) =>
 		{
 			const console2 = new Console2(null);
 
 			const result = bindBaseMethods(console2);
 
-			expect(result).toBe(console2);
-			expect(typeof console2.log).toBe('function');
-			expect(typeof console2.error).toBe('function');
+			t.assert.strictEqual(result, console2);
+			t.assert.strictEqual(typeof console2.log, 'function');
+			t.assert.strictEqual(typeof console2.error, 'function');
 		});
 
 	});
@@ -426,28 +427,28 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_get_enabled`, () =>
 	{
 
-		test(`should return true when enabled is true`, () =>
+		test(`should return true when enabled is true`, (t: test.TestContext) =>
 		{
 			const result = _get_enabled(true);
-			expect(result).toBe(true);
+			t.assert.strictEqual(result, true);
 		});
 
-		test(`should return false when enabled is false`, () =>
+		test(`should return false when enabled is false`, (t: test.TestContext) =>
 		{
 			const result = _get_enabled(false);
-			expect(result).toBe(false);
+			t.assert.strictEqual(result, false);
 		});
 
-		test(`should return true when enabled is undefined (treated as enabled)`, () =>
+		test(`should return true when enabled is undefined (treated as enabled)`, (t: test.TestContext) =>
 		{
 			const result = _get_enabled(undefined as any);
-			expect(result).toBe(true);
+			t.assert.strictEqual(result, true);
 		});
 
-		test(`should return true when enabled is null (treated as enabled)`, () =>
+		test(`should return true when enabled is null (treated as enabled)`, (t: test.TestContext) =>
 		{
 			const result = _get_enabled(null as any);
-			expect(result).toBe(true);
+			t.assert.strictEqual(result, true);
 		});
 
 	});
@@ -455,28 +456,28 @@ describe(`Debug-Color Functions API`, () =>
 	describe(`_set_enabled`, () =>
 	{
 
-		test(`should return true when setting to true`, () =>
+		test(`should return true when setting to true`, (t: test.TestContext) =>
 		{
 			const result = _set_enabled(true);
-			expect(result).toBe(true);
+			t.assert.strictEqual(result, true);
 		});
 
-		test(`should return false when setting to false`, () =>
+		test(`should return false when setting to false`, (t: test.TestContext) =>
 		{
 			const result = _set_enabled(false);
-			expect(result).toBe(false);
+			t.assert.strictEqual(result, false);
 		});
 
-		test(`should return false when setting to null (treated as disabled)`, () =>
+		test(`should return false when setting to null (treated as disabled)`, (t: test.TestContext) =>
 		{
 			const result = _set_enabled(null as any);
-			expect(result).toBe(false);
+			t.assert.strictEqual(result, false);
 		});
 
-		test(`should return false when setting to undefined (treated as disabled)`, () =>
+		test(`should return false when setting to undefined (treated as disabled)`, (t: test.TestContext) =>
 		{
 			const result = _set_enabled(undefined as any);
-			expect(result).toBe(false);
+			t.assert.strictEqual(result, false);
 		});
 
 	});
