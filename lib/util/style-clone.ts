@@ -3,7 +3,6 @@
  *
  * 用於將來源 console 的顏色設定複製到目標 console 上
  *
- * @module debug-color2/lib/util/style-clone
  * @created 2026/4/1
  */
 
@@ -42,7 +41,7 @@ export function _cloneConsole<T extends Console2 = Console2>(self: T): T
 	};
 
 	/**
-	 * allow hacking parent object
+	 * 允許直接修改父層物件 (hacking)
 	 */
 	// @ts-ignore
 	// o.__proto__ = this.__proto__.constructor.prototype;
@@ -210,8 +209,8 @@ export function _cloneChalk2(target: IChalkRuntime): IChalk
 
 	/**
 	 * 設定原型鏈，使克隆的 Chalk 擁有目標 Chalk 的屬性和方法
-	 * builder.prototype = target;
 	 */
+	// builder.prototype = target;
 	Object.setPrototypeOf(builder, target);
 	// @ts-ignore
 	if (target.__proto__) builder.__proto__ = target.__proto__;

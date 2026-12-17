@@ -1,7 +1,5 @@
 /**
  * 樣式模組測試
- *
- * @module debug-color2/test/styles
  */
 /// <reference types="node" />
 /// <reference types="jest" />

@@ -2,8 +2,6 @@
  * Console2 日誌格式化測試
  *
  * 測試 Console2 內部用於日誌格式化的函數
- *
- * @module debug-color2/test/console/_logFormat
  */
 /// <reference types="node" />
 /// <reference types="jest" />

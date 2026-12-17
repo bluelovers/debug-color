@@ -2,8 +2,6 @@
  * Console2 日誌參數格式化測試
  *
  * 測試 Console2 內部用於處理日誌參數的函數
- *
- * @module debug-color2/test/console/_logArgv
  */
 /// <reference types="node" />
 /// <reference types="jest" />

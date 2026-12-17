@@ -3,7 +3,6 @@
  *
  * 預設配置的 Console2 實例，適用於一般日誌輸出
  *
- * @module debug-color2/logger
  * @created 2020/1/18
  */
 

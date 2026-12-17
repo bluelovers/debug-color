@@ -1,7 +1,5 @@
 /**
  * 工具函數模組測試
- *
- * @module debug-color2/test/util
  */
 /// <reference types="node" />
 /// <reference types="jest" />

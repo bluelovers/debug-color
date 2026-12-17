@@ -38,20 +38,27 @@ function build(self, _styles, _empty, key) {
 
   if (key === 'gray' || key === 'grey')
   {
-    // See below for fix regarding invisible grey/dim combination on Windows
+    /**
+     * 灰色 (grey) 與 dim 的組合在 Windows 上會導致文字不可見，修復實作見下方
+     */
     builder.hasGrey = self.hasGrey || true;
   }
 
-  // `__proto__` is used because we must return a function, but there is
-  // no way to create a function with a different prototype
-  builder.__proto__ = proto; // eslint-disable-line no-proto
+  /**
+   * 使用 `__proto__` 的原因：必須回傳函式，
+   * 而沒有其他方法能建立不同原型 (prototype) 的函式
+   */
+  /** eslint-disable-line no-proto */
+  builder.__proto__ = proto;
 
   return builder;
 }
 
 export function applyStyle(self, args)
 {
-  // Support varags, but simply cast to string in case there's only one arg
+  /**
+   * 支援變數參數 (variadic arguments)；若僅有一個參數，則直接轉為字串
+   */
   const argsLen = args.length;
   let str = String(args[0]);
 
@@ -60,7 +67,9 @@ export function applyStyle(self, args)
   }
 
   if (argsLen > 1) {
-    // Don't slice `arguments`, it prevents V8 optimizations
+    /**
+     * 不要切片 (slice) `arguments`，這會阻礙 V8 最佳化
+     */
     for (let a = 1; a < argsLen; a++) {
       str += ' ' + args[a];
     }
@@ -70,9 +79,11 @@ export function applyStyle(self, args)
     return self._empty ? '' : str;
   }
 
-  // Turns out that on Windows dimmed gray text becomes invisible in cmd.exe,
-  // see https://github.com/chalk/chalk/issues/58
-  // If we're on Windows and we're dealing with a gray color, temporarily make 'dim' a noop.
+  /**
+   * 在 Windows 的 cmd.exe 中，dim 變暗的灰色文字會變成不可見，
+   * 見 https://github.com/chalk/chalk/issues/58
+   * 若在 Windows 且處理的是灰色，則暫時將 dim 設為 noop
+   */
   const originalDim = ansiStyles.dim.open;
   if (isSimpleWindowsTerm && self.hasGrey) {
     // @ts-ignore
@@ -80,18 +91,23 @@ export function applyStyle(self, args)
   }
 
   for (const code of self._styles.slice().reverse()) {
-    // Replace any instances already present with a re-opening code
-    // otherwise only the part of the string until said closing code
-    // will be colored, and the rest will simply be 'plain'.
+    /**
+     * 將字串中已存在的樣式實例替換為重新開啟的代碼，
+     * 否則只有到該關閉代碼為止的部分會著色，其餘則保持素色
+     */
     str = code.open + str.replace(code.closeRe, code.open) + code.close;
 
-    // Close the styling before a linebreak and reopen
-    // after next line to fix a bleed issue on macOS
-    // https://github.com/chalk/chalk/pull/92
+    /**
+     * 在換行前關閉樣式、於下一行重新開啟，
+     * 以修復 macOS 上的樣式溢出 (bleed) 問題
+     * https://github.com/chalk/chalk/pull/92
+     */
     str = str.replace(/\r?\n/g, `${code.close}$&${code.open}`);
   }
 
-  // Reset the original `dim` if we changed it to work around the Windows dimmed gray issue
+  /**
+   * 若先前為避開 Windows 的暗色灰色問題而更動過，此處還原原本的 `dim` 設定
+   */
   // @ts-ignore
   ansiStyles.dim.open = originalDim;
 

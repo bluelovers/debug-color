@@ -1,8 +1,6 @@
 /**
  * 工具函數模組
- * Utility functions module
  *
- * @module debug-color2/lib/util
  * @created 2018/6/29
  */
 import chalk, { Level } from 'chalk';
@@ -14,7 +12,6 @@ import { SYM_CHALK } from './val';
 
 /**
  * 檢查是否強制啟用顏色輸出
- * Check if color output should be forced
  *
  * @param env - 環境變數物件
  * @returns 強制顏色等級
@@ -33,7 +30,6 @@ export function isForceColor(env?): boolean | number | Level
 
 /**
  * 檢查終端機是否支援顏色
- * Check if terminal supports colors
  *
  * @returns 顏色支援等級
  */
@@ -131,7 +127,6 @@ export function _chalkByConsoleMaybeCore<CI extends Console2>(console?: CI): ICh
 
 /**
  * 建立一個具有 Chalk 風格的日誌函數
- * Create a Chalk-styled log function
  *
  * @param console - Console2 實例
  * @param name - 方法名稱
@@ -165,7 +160,6 @@ export function createChalkStyleLog<CI extends Console2>(console: CI, name: stri
 
 /**
  * 檢查目標物件是否具有 Console 串流（_stdout, _stderr）
- * Check if target object has Console streams (_stdout, _stderr)
  *
  * @param target - 目標物件
  * @returns 是否具有串流
@@ -177,7 +171,6 @@ export function hasConsoleStream(target: IConsoleWithStream<object>)
 
 /**
  * 檢查陣列是否包含指定值
- * Check if array contains specified value
  *
  * @param arr - 陣列
  * @param value - 要檢查的值

@@ -1,7 +1,6 @@
 /**
  * 類型定義模組
  *
- * @module debug-color2/lib/types
  * @created 2020/6/11
  */
 

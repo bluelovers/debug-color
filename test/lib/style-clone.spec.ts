@@ -1,7 +1,6 @@
 /**
  * 樣式複製模組測試
  *
- * @module debug-color2/test/style-clone
  * @created 2026/4/1
  */
 //@noUnusedParameters:false
@@ -265,7 +264,7 @@ describe(`style-clone`, () =>
 			const chalk2 = chalk.red.bold;
 
 			/**
-			 * Different order should have different styles
+			 * 不同的順序應該有不同的樣式
 			 */
 			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
 		});
@@ -390,7 +389,7 @@ describe(`style-clone`, () =>
 			expect(mergedChalk).toBeDefined();
 
 			/**
-			 * Compare with direct chalk
+			 * 與直接的 chalk 比較
 			 */
 			const directChalk = chalk.bgBlue.red;
 			const isSame = _isChalkSameStyle(mergedChalk as IChalkRuntime, directChalk as IChalkRuntime);

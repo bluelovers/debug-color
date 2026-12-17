@@ -4,7 +4,6 @@
  *
  * 取得目前執行環境的平台資訊
  *
- * @module debug-color2/lib/util/processPlatform
  */
 
 /**

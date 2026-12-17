@@ -2,8 +2,6 @@
  * Debug-Color 函數 API 測試
  *
  * 驗證 docs/functions-api.md 中所有範例的正確性
- *
- * @module debug-color2/test/functions-api
  */
 /// <reference types="node" />
 /// <reference types="jest" />
@@ -196,7 +194,7 @@ describe(`Debug-Color Functions API`, () =>
 			fillProperty(myConsole, ['log', 'error'], customLog);
 
 			/**
-			 * Call the filled method
+			 * 調用已填充的方法
 			 */
 			myConsole.log('test message');
 			expect(customLog).toHaveBeenCalledWith('test message');
@@ -258,7 +256,7 @@ describe(`Debug-Color Functions API`, () =>
 			console2._log('log', ['Hello World']);
 
 			/**
-			 * _logArgv should not be called when disabled
+			 * 停用時不應調用 _logArgv
 			 */
 			expect(mockLogArgv).not.toHaveBeenCalled();
 		});
@@ -375,7 +373,7 @@ describe(`Debug-Color Functions API`, () =>
 			const formatted = console2._time();
 
 			/**
-			 * When time is false, may return empty or not apply timestamp
+			 * 時間設為 false 時，可能回傳空值或不套用時間戳
 			 */
 			expect(formatted).toBeDefined();
 		});
@@ -400,7 +398,7 @@ describe(`Debug-Color Functions API`, () =>
 			const bound = setBindThis(sayHello, target);
 
 			/**
-			 * After binding, calling the function should use target as `this`
+			 * 綁定後調用函式時，會以目標物件作為 `this`
 			 */
 			expect(bound[SYM_THIS]).toBe(target);
 		});

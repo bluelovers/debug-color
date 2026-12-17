@@ -3,7 +3,6 @@
  *
  * 用於將 Console2 的方法綁定到正確的 this 上下文
  *
- * @module debug-color2/lib/util/bindBaseMethods
  * @created 2021/7/10
  */
 
