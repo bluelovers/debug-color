@@ -3,11 +3,19 @@
   "compilerOptions": {
     "module": "Node16",
     "moduleResolution": "Node16",
-    "noEmitOnError": false,
-    "importHelpers": true
+    "importHelpers": true,
+    "ignoreDeprecations": "6.0",
+    "types": [
+      "jest",
+      "node"
+    ]
   },
   "exclude": [
-    "test",
-    "index.d.ts"
+    "dist",
+    "node_modules",
+    "__fixtures__",
+    "__snapshots__",
+    "coverage",
+    "test"
   ]
 }

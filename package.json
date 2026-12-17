@@ -55,7 +55,13 @@
     "test:jest:clearCache": "jest --clearCache",
     "test:jest:coverage": "node --run test:jest -- --coverage",
     "test:jest:snapshot": "node --run test:jest -- -u",
+    "test:node": "node --run test:node:bin -- **/*.node-spec.ts **/*.node-test.ts **/*.spec.ts **/*.test.ts",
+    "test:node:bin": "tsx --test --test-update-snapshots --",
+    "test:node:bin:coverage": "tsx --test --test-update-snapshots --experimental-test-coverage --",
     "test:snapshot": "yarn run test -- -u",
+    "test:tsc": "tsc --noEmit & echo Type checking completed (main)",
+    "test:tsc:all": "node --run test:tsc && node --run test:tsc:sub",
+    "test:tsc:sub": "cd test && tsc --noEmit & echo Type checking completed (test)",
     "test:tsd": "ynpx tsd",
     "install:frozenLockfile": "yarn-tool install --frozen-lockfile",
     "install:resetLockfile": "yarn-tool install --reset-lockfile",
@@ -92,22 +98,22 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@types/luxon": "^3.7.1",
+    "@types/luxon": "^3.7.6",
     "ansi-styles": "<6 >=5.2.0",
     "chalk": "<3 >=2.4.2",
-    "env-bool": "^2.0.1",
+    "env-bool": "^2.0.3",
     "luxon": "^3.7.2",
-    "ts-type": "^3.0.13",
-    "tslib": "^2.8.1"
+    "ts-type": "^3.0.28",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@bluelovers/jest-config": "^1.1.11",
-    "@bluelovers/tsconfig": "^2.0.2",
+    "@bluelovers/jest-config": "^1.1.24",
+    "@bluelovers/tsconfig": "^2.0.3",
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.5.0",
+    "@types/node": "^26.6.12",
     "debug": "^4.4.3",
-    "jest": "^30.3.0",
-    "ts-jest": "^29.4.6"
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15"
   }
 }
