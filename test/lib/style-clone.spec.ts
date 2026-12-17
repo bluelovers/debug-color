@@ -111,11 +111,15 @@ describe(`style-clone`, () =>
 			const sourceChalk = chalk.red.bold;
 			const cloned = _cloneChalk2(sourceChalk as IChalkRuntime);
 
-			// 記錄原始 styles 的內容
+			/**
+			 * 記錄原始 styles 的內容
+			 */
 			// @ts-ignore
 			const originalStylesJson = JSON.stringify(sourceChalk._styles);
 
-			// 修改 clone 的 _styles
+			/**
+			 * 修改 clone 的 _styles
+			 */
 			// @ts-ignore
 			cloned._styles.push({
 				open: '\x1b[31m',
@@ -123,10 +127,14 @@ describe(`style-clone`, () =>
 				closeRe: /\x1b\[39m/,
 			});
 
-			// 驗證原始的 styles 內容沒有被修改（不是只檢查長度）
+			/**
+			 * 驗證原始的 styles 內容沒有被修改（不是只檢查長度）
+			 */
 			// @ts-ignore
 			expect(JSON.stringify(sourceChalk._styles)).toBe(originalStylesJson);
-			// 驗證 clone 的 styles 已經改變
+			/**
+			 * 驗證 clone 的 styles 已經改變
+			 */
 			// @ts-ignore
 			expect(cloned._styles.length).toBe(sourceChalk._styles.length + 1);
 		});
@@ -257,7 +265,9 @@ describe(`style-clone`, () =>
 			const chalk1 = chalk.bold.red;
 			const chalk2 = chalk.red.bold;
 
-			// Different order should have different styles
+			/**
+			 * Different order should have different styles
+			 */
 			expect(_isChalkSameStyle(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(false);
 		});
 
@@ -291,11 +301,15 @@ describe(`style-clone`, () =>
 
 		test(`should compare level, enabled, hasGrey and styles`, () =>
 		{
-			// 使用帶有樣式的 chalk 實例
+			/**
+			 * 使用帶有樣式的 chalk 實例
+			 */
 			const chalk1 = chalk.red;
 			const chalk2 = chalk.red;
 
-			// 相同的樣式應該相等
+			/**
+			 * 相同的樣式應該相等
+			 */
 			expect(_isChalkSame(chalk1 as IChalkRuntime, chalk2 as IChalkRuntime)).toBe(true);
 		});
 
@@ -376,7 +390,9 @@ describe(`style-clone`, () =>
 
 			expect(mergedChalk).toBeDefined();
 
-			// Compare with direct chalk
+			/**
+			 * Compare with direct chalk
+			 */
 			const directChalk = chalk.bgBlue.red;
 			const isSame = _isChalkSameStyle(mergedChalk as IChalkRuntime, directChalk as IChalkRuntime);
 

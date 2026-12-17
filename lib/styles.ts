@@ -1,12 +1,7 @@
 /**
  * 樣式模組
- * Styles module
  *
  * 定義 Chalk 樣式名稱和相關類型
- * Define Chalk style names and related types
- *
- * @module debug-color2/lib/styles
- * @created 2018/6/26/026
  */
 
 import chalk from 'chalk';
@@ -14,10 +9,8 @@ import { IStyles, IStylesFnNames, IStylesNamesWithoutFn } from './types';
 
 /**
  * 從 Chalk 實例取得樣式名稱列表
- * Get style names from Chalk instance
  *
  * 透過取得 Chalk 建構函式的 prototype，並過濾出所有可用的樣式方法名稱
- * Obtain all available style method names by accessing Chalk constructor's prototype
  *
  * @param chalk - Chalk 實例 / Chalk instance
  * @returns 樣式名稱陣列 / Array of style names
@@ -43,10 +36,8 @@ export function getStyleNamesByChalk(chalk): (keyof IStyles)[]
 
 /**
  * 所有樣式名稱
- * All style names
  *
  * 從 Chalk Prototype 取得的樣式名稱列表
- * List of style names obtained from Chalk Prototype
  *
  * @example
  * ```typescript
@@ -59,10 +50,8 @@ export const styleNames = getStyleNamesByChalk(chalk);
 
 /**
  * 函式型樣式名稱
- * Function-type style names
  *
  * 需要傳入參數的樣式（如顏色值）
- * Styles that require parameters (like color values)
  *
  * @example
  * ```typescript
@@ -88,10 +77,8 @@ export const styleNamesFn: IStylesFnNames[] = [
 
 /**
  * 非函式型樣式名稱
- * Non-function-type style names
  *
  * 不需要傳入參數的樣式（如 bold, italic）
- * Styles that don't require parameters (like bold, italic)
  *
  * @example
  * ```typescript

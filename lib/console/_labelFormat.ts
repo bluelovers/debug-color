@@ -4,10 +4,8 @@ import { SYM_DATA } from '../val';
 
 /**
  * 格式化日誌標籤
- * Format log label
  *
  * 根據自訂標籤格式化函式產生標籤，若無自訂函式則產生預設格式
- * Generate label from custom label format function, or produce default format if none
  *
  * @param this - Console2 實例 / Console2 instance
  * @param data - 標籤資料 / Label data
