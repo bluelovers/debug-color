@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { snapshot } from 'node:test';
 import { inspect } from 'node:util';
 import { setGlobalSnapshotSerializersWithInspect } from '@lazy-assert/node-snapshot-serializers';
