@@ -1,17 +1,11 @@
 /**
  * 數值與常數模組
- * Values and constants module
  *
  * 定義 Symbols 和預設色彩配置
- * Define Symbols and default color configuration
- *
- * @module debug-color2/lib/val
- * @created 2018/6/26/026
  */
 import { IOptions } from './types';
 /**
- * Debug Console Symbol
- * 用於儲存 Debug Console 實例 / Used to store Debug Console instance
+ * 用於儲存 Debug Console 實例的 Symbol
  *
  * @example
  * ```typescript
@@ -22,11 +16,9 @@ import { IOptions } from './types';
  */
 export declare const SYM_DEBUG_CONSOLE: unique symbol;
 /**
- * Chalk Symbol
- * 用於儲存 Chalk 實例 / Used to store Chalk instance
+ * 用於儲存 Chalk 實例的 Symbol
  *
  * 使用 Symbol.for('chalk') 建立，確保與 Chalk 庫的 Symbol 相容
- * Uses Symbol.for('chalk') to ensure compatibility with Chalk library
  *
  * @example
  * ```typescript
@@ -38,11 +30,9 @@ export declare const SYM_DEBUG_CONSOLE: unique symbol;
  */
 export declare const SYM_CHALK: unique symbol;
 /**
- * Console Symbol
- * 用於儲存 Console 實例 / Used to store Console instance
+ * 用於儲存原始 Console 實例的 Symbol
  *
- * 使用 Symbol.for('console') 建立，儲存原始的 console 實例
- * Uses Symbol.for('console') to store the original console instance
+ * 使用 Symbol.for('console') 建立
  *
  * @example
  * ```typescript
@@ -54,8 +44,7 @@ export declare const SYM_CHALK: unique symbol;
  */
 export declare const SYM_CONSOLE: unique symbol;
 /**
- * Event Symbol
- * 用於儲存事件資料 / Used to store event data
+ * 用於儲存事件資料的 Symbol
  *
  * @example
  * ```typescript
@@ -66,11 +55,9 @@ export declare const SYM_CONSOLE: unique symbol;
  */
 export declare const SYM_EVENT: unique symbol;
 /**
- * Data Symbol
- * 用於儲存選項資料 / Used to store options data
+ * 用於儲存選項資料（IOptions 配置）的 Symbol
  *
- * 使用 Symbol.for('data') 建立，儲存 IOptions 配置資料
- * Uses Symbol.for('data') to store IOptions configuration data
+ * 使用 Symbol.for('data') 建立
  *
  * @example
  * ```typescript
@@ -83,8 +70,7 @@ export declare const SYM_EVENT: unique symbol;
  */
 export declare const SYM_DATA: unique symbol;
 /**
- * This Symbol
- * 用於儲存 this 參考 / Used to store this reference
+ * 用於儲存 this 參考的 Symbol
  *
  * @example
  * ```typescript
@@ -95,10 +81,6 @@ export declare const SYM_DATA: unique symbol;
  */
 export declare const SYM_THIS: unique symbol;
 /**
- * 預設色彩配置
- * Default color configuration
- *
- * 定義各日誌類型的預設色彩
- * Define default colors for each log type
+ * 預設色彩配置：定義各日誌類型的預設色彩
  */
 export declare const defaultColors: Partial<IOptions["colors"]>;
