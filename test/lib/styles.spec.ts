@@ -1,6 +1,5 @@
 /**
  * 樣式模組測試
- * Styles module tests
  *
  * @module debug-color2/test/styles
  */

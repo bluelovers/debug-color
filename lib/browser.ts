@@ -18,8 +18,8 @@ export class Console2 extends ConsoleNode
 {
 
 	/**
-	 * @param target - 目標 Console 實例，預設為全域 console / Target Console instance, defaults to global console
-	 * @param options - 選項設定 / Options configuration
+	 * @param target - 目標 Console 實例，預設為全域 console
+	 * @param options - 選項設定
 	 */
 	constructor(target = console, options?: IOptions)
 	{

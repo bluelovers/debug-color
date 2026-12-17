@@ -1,6 +1,5 @@
 /**
  * 樣式複製模組測試
- * Style clone module tests
  *
  * @module debug-color2/test/style-clone
  * @created 2026/4/1

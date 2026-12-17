@@ -17,22 +17,22 @@ export interface ICrossConsole extends Console
 	/**
 	 * 輸出例外訊息
 	 *
-	 * @param message - 例外訊息 / Exception message
-	 * @param optionalParams - 其他參數 / Additional parameters
+	 * @param message - 例外訊息
+	 * @param optionalParams - 其他參數
 	 */
 	exception(message?: string, ...optionalParams: any[]): void;
 
 	/**
 	 * 標記時間軸起點
 	 *
-	 * @param label - 標籤 / Label
+	 * @param label - 標籤
 	 */
 	markTimeline(label?: string): void;
 
 	/**
 	 * 建立時間軸
 	 *
-	 * @param label - 標籤 / Label
+	 * @param label - 標籤
 	 */
 	timeline(label?: string): void;
 

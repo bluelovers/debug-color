@@ -116,14 +116,13 @@ export const methods = [].concat(
  *
  * 為目標物件填入缺失的 Console 方法，若目標、方法列表或預設函式未提供，則使用預設值
  *
- * @param target - 目標物件，預設為 console / Target object, defaults to console
- * @param ls - 方法名稱列表，預設為所有 Console 方法 / List of method names, defaults to all Console methods
- * @param fn - 預設函式，預設為空函式 / Default function, defaults to noop
- * @returns 填充後的目標物件 / Filled target object
+ * @param target - 目標物件，預設為 console
+ * @param ls - 方法名稱列表，預設為所有 Console 方法
+ * @param fn - 預設函式，預設為空函式
+ * @returns 填充後的目標物件
  *
  * @example
  * // 基本用法：填充 console 的所有方法
- * // Basic usage: fill all console methods
  * import { fillProperty } from 'debug-color2';
  *
  * const myConsole = {};
@@ -132,7 +131,6 @@ export const methods = [].concat(
  *
  * @example
  * // 指定特定方法列表
- * // Specify specific method list
  * import { fillProperty, methods_stdout } from 'debug-color2';
  *
  * const customConsole = {};
@@ -141,7 +139,6 @@ export const methods = [].concat(
  *
  * @example
  * // 自定義預設函式
- * // Custom default function
  * import { fillProperty, methods_stderr } from 'debug-color2';
  *
  * const loggedConsole = {};

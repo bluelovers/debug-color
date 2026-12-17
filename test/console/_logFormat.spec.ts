@@ -1,9 +1,7 @@
 /**
  * Console2 日誌格式化測試
- * Console2 log format tests
  *
  * 測試 Console2 內部用於日誌格式化的函數
- * Tests Console2 internal functions for log formatting
  *
  * @module debug-color2/test/console/_logFormat
  */
@@ -20,7 +18,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：單一字串參數應該直接回傳
-		 * Test: Single string argument should return as-is
 		 */
 		test(`should return single string argument`, () =>
 		{
@@ -30,7 +27,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：多個字串參數應該用空格連接
-		 * Test: Multiple string arguments should be joined with space
 		 */
 		test(`should join multiple string arguments`, () =>
 		{
@@ -40,7 +36,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：快照記錄字串參數結果
-		 * Test: Snapshot records string argument results
 		 */
 		test(`should match snapshot for string arguments`, () =>
 		{
@@ -66,7 +61,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：物件參數應該被格式化為字串
-		 * Test: Object arguments should be formatted to string
 		 */
 		test(`should format object to string`, () =>
 		{
@@ -79,7 +73,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：混合物件和字串應該正確格式化
-		 * Test: Mixed objects and strings should format correctly
 		 */
 		test(`should format mixed object and string`, () =>
 		{
@@ -91,7 +84,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：快照記錄物件參數結果
-		 * Test: Snapshot records object argument results
 		 */
 		test(`should match snapshot for object arguments`, () =>
 		{
@@ -126,7 +118,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：數字參數應該被轉換為字串
-		 * Test: Number arguments should be converted to string
 		 */
 		test(`should convert number to string`, () =>
 		{
@@ -136,7 +127,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：多個數字應該用空格連接
-		 * Test: Multiple numbers should be joined with space
 		 */
 		test(`should join multiple numbers`, () =>
 		{
@@ -146,7 +136,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：快照記錄數字參數結果
-		 * Test: Snapshot records number argument results
 		 */
 		test(`should match snapshot for number arguments`, () =>
 		{
@@ -173,7 +162,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：undefined 應該被格式化為 'undefined'
-		 * Test: undefined should be formatted as 'undefined'
 		 */
 		test(`should format undefined`, () =>
 		{
@@ -183,7 +171,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：null 應該被格式化為 'null'
-		 * Test: null should be formatted as 'null'
 		 */
 		test(`should format null`, () =>
 		{
@@ -193,7 +180,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：NaN 應該被格式化為 'NaN'
-		 * Test: NaN should be formatted as 'NaN'
 		 */
 		test(`should format NaN`, () =>
 		{
@@ -203,7 +189,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：Infinity 應該被格式化為 'Infinity'
-		 * Test: Infinity should be formatted as 'Infinity'
 		 */
 		test(`should format Infinity`, () =>
 		{
@@ -213,7 +198,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：快照記錄特殊值結果
-		 * Test: Snapshot records special value results
 		 */
 		test(`should match snapshot for special values`, () =>
 		{
@@ -243,7 +227,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：%s 格式化應該被正確處理
-		 * Test: %s format specifier should be handled correctly
 		 */
 		test(`should handle %s specifier`, () =>
 		{
@@ -253,7 +236,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：%d 格式化應該被正確處理
-		 * Test: %d format specifier should be handled correctly
 		 */
 		test(`should handle %d specifier`, () =>
 		{
@@ -263,7 +245,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：%j 格式化應該被正確處理（JSON）
-		 * Test: %j format specifier should be handled correctly (JSON)
 		 */
 		test(`should handle %j specifier for JSON`, () =>
 		{
@@ -273,7 +254,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：快照記錄格式化標記結果
-		 * Test: Snapshot records format specifier results
 		 */
 		test(`should match snapshot for format specifiers`, () =>
 		{
@@ -300,7 +280,6 @@ describe(`Console Internal - _logFormat`, () =>
 
 		/**
 		 * 測試：文件化快照 - 記錄完整功能行為
-		 * Test: Documented snapshot - record complete function behavior
 		 */
 		test(`should document complete behavior`, () =>
 		{

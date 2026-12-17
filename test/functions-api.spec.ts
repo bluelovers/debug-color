@@ -1,9 +1,7 @@
 /**
  * Debug-Color 函數 API 測試
- * Debug-Color Function API Tests
  *
  * 驗證 docs/functions-api.md 中所有範例的正確性
- * Verify correctness of all examples in docs/functions-api.md
  *
  * @module debug-color2/test/functions-api
  */
@@ -13,7 +11,9 @@
 import chalk from 'chalk';
 import { Console2 } from '../';
 
-// 樣式管理 / Style Management
+/**
+ * 樣式管理
+ */
 import {
 	getStyleNamesByChalk,
 	styleNames,
@@ -22,7 +22,9 @@ import {
 } from '../lib/styles';
 import { chalkByConsoleMaybe, createFnChalkByConsole } from '../lib/util';
 
-// 屬性填充 / Property Filling
+/**
+ * 屬性填充
+ */
 import {
 	fillProperty,
 	methods,
@@ -33,25 +35,33 @@ import {
 	methods_inspector,
 } from '../lib/fill-property';
 
-// 日誌處理 / Log Processing
+/**
+ * 日誌處理
+ */
 import { _log } from '../lib/console/_log';
 import { _logArgv, _logErrorArgv } from '../lib/console/_logArgv';
 import { _logFormat } from '../lib/console/_logFormat';
 
-// 時間格式化 / Time Formatting
+/**
+ * 時間格式化
+ */
 import { _time } from '../lib/console/_time';
 
-// 方法綁定 / Method Binding
+/**
+ * 方法綁定
+ */
 import { setBindThis, bindBaseMethods } from '../lib/util/bindBaseMethods';
 import { SYM_THIS } from '../lib/val';
 
-// 啟用控制 / Enable Control
+/**
+ * 啟用控制
+ */
 import { _get_enabled, _set_enabled } from '../lib/console/_get_enabled';
 
 describe(`Debug-Color Functions API`, () =>
 {
 
-	// ==================== 樣式管理 / Style Management ====================
+	/** ==================== 樣式管理 ==================== */
 
 	describe(`getStyleNamesByChalk`, () =>
 	{
@@ -157,7 +167,7 @@ describe(`Debug-Color Functions API`, () =>
 
 	});
 
-	// ==================== 屬性填充 / Property Filling ====================
+	/** ==================== 屬性填充 ==================== */
 
 	describe(`fillProperty`, () =>
 	{
@@ -185,7 +195,9 @@ describe(`Debug-Color Functions API`, () =>
 			const myConsole = {} as any;
 			fillProperty(myConsole, ['log', 'error'], customLog);
 
-			// Call the filled method
+			/**
+			 * Call the filled method
+			 */
 			myConsole.log('test message');
 			expect(customLog).toHaveBeenCalledWith('test message');
 		});
@@ -229,7 +241,7 @@ describe(`Debug-Color Functions API`, () =>
 
 	});
 
-	// ==================== 日誌處理 / Log Processing ====================
+	/** ==================== 日誌處理 ==================== */
 
 	describe(`_log`, () =>
 	{
@@ -245,7 +257,9 @@ describe(`Debug-Color Functions API`, () =>
 
 			console2._log('log', ['Hello World']);
 
-			// _logArgv should not be called when disabled
+			/**
+			 * _logArgv should not be called when disabled
+			 */
 			expect(mockLogArgv).not.toHaveBeenCalled();
 		});
 
@@ -332,7 +346,7 @@ describe(`Debug-Color Functions API`, () =>
 
 	});
 
-	// ==================== 時間格式化 / Time Formatting ====================
+	/** ==================== 時間格式化 ==================== */
 
 	describe(`_time`, () =>
 	{
@@ -360,13 +374,15 @@ describe(`Debug-Color Functions API`, () =>
 
 			const formatted = console2._time();
 
-			// When time is false, may return empty or not apply timestamp
+			/**
+			 * When time is false, may return empty or not apply timestamp
+			 */
 			expect(formatted).toBeDefined();
 		});
 
 	});
 
-	// ==================== 方法綁定 / Method Binding ====================
+	/** ==================== 方法綁定 ==================== */
 
 	describe(`setBindThis`, () =>
 	{
@@ -383,7 +399,9 @@ describe(`Debug-Color Functions API`, () =>
 
 			const bound = setBindThis(sayHello, target);
 
-			// After binding, calling the function should use target as `this`
+			/**
+			 * After binding, calling the function should use target as `this`
+			 */
 			expect(bound[SYM_THIS]).toBe(target);
 		});
 
@@ -405,7 +423,7 @@ describe(`Debug-Color Functions API`, () =>
 
 	});
 
-	// ==================== 啟用控制 / Enable Control ====================
+	/** ==================== 啟用控制 ==================== */
 
 	describe(`_get_enabled`, () =>
 	{

@@ -11,11 +11,11 @@ import { processPlatform } from '../util/processPlatform';
  *
  * 錯誤專用的參數處理，實際處理邏輯委託給 _logArgv
  *
- * @param this - Console2 實例 / Console2 instance
- * @param argv - 參數陣列 / Arguments array
- * @param name - 方法名稱 / Method name
- * @param failBack - 備用方法名稱 / Fallback method name
- * @returns 處理後的參數 / Processed arguments
+ * @param this - Console2 實例
+ * @param argv - 參數陣列
+ * @param name - 方法名稱
+ * @param failBack - 備用方法名稱
+ * @returns 處理後的參數
  *
  * @example
  * // _logErrorArgv 是錯誤專用的包裝函式
@@ -43,11 +43,11 @@ export function _logErrorArgv(this: Console2,argv: any[], name: string = 'error'
  * 5. Windows 平台的特殊修復
  * 6. 回傳處理後的參數和目標方法名稱
  *
- * @param this - Console2 實例 / Console2 instance
- * @param argv - 參數陣列 / Arguments array
- * @param name - 方法名稱 / Method name
- * @param failBack - 備用方法名稱 / Fallback method name
- * @returns 處理後的參數物件 / Processed arguments object
+ * @param this - Console2 實例
+ * @param argv - 參數陣列
+ * @param name - 方法名稱
+ * @param failBack - 備用方法名稱
+ * @returns 處理後的參數物件
  *
  * @example
  * // 輸入：console2.log('Hello', { name: 'World' })

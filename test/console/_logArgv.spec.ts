@@ -1,9 +1,7 @@
 /**
  * Console2 日誌參數格式化測試
- * Console2 log arguments formatting tests
  *
  * 測試 Console2 內部用於處理日誌參數的函數
- * Tests Console2 internal functions for processing log arguments
  *
  * @module debug-color2/test/console/_logArgv
  */
@@ -34,7 +32,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：基本字串參數應該被正確格式化
-		 * Test: Basic string arguments should be correctly formatted
 		 */
 		test(`should format basic string arguments`, () =>
 		{
@@ -45,7 +42,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：多個參數應該被連接
-		 * Test: Multiple arguments should be joined
 		 */
 		test(`should join multiple arguments`, () =>
 		{
@@ -56,7 +52,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：應該返回正確的結構
-		 * Test: Should return correct structure
 		 */
 		test(`should return correct structure with name and arr`, () =>
 		{
@@ -74,7 +69,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：不同的日誌類型應該被正確處理
-		 * Test: Different log types should be correctly handled
 		 */
 		test(`should handle different log types`, () =>
 		{
@@ -89,7 +83,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：未知類型應該回退到 failBack
-		 * Test: Unknown type should fallback to failBack
 		 */
 		test(`should fallback to failBack for unknown types`, () =>
 		{
@@ -105,7 +98,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：啟用時間時應該包含時間戳
-		 * Test: Should include timestamp when time is enabled
 		 */
 		test(`should include timestamp when time is enabled`, () =>
 		{
@@ -121,7 +113,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：自訂時間格式應該被應用
-		 * Test: Custom time format should be applied
 		 */
 		test(`should apply custom time format`, () =>
 		{
@@ -142,7 +133,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：啟用標籤時應該包含標籤
-		 * Test: Should include label when label is enabled
 		 */
 		test(`should include label when label is enabled`, () =>
 		{
@@ -157,7 +147,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：標籤陣列應該只對指定類型生效
-		 * Test: Label array should only apply to specified types
 		 */
 		test(`should apply label array only to specified types`, () =>
 		{
@@ -179,7 +168,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：自訂顏色應該被應用
-		 * Test: Custom colors should be applied
 		 */
 		test(`should apply custom colors`, () =>
 		{
@@ -198,7 +186,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：字串顏色應該被轉換為 Chalk 函數
-		 * Test: String color should be converted to Chalk function
 		 */
 		test(`should convert string color to Chalk function`, () =>
 		{
@@ -220,7 +207,6 @@ describe(`Console Internal - _logArgv`, () =>
 
 		/**
 		 * 測試：文件化快照 - 記錄各種配置下的行為
-		 * Test: Documented snapshot - record behavior under various configurations
 		 */
 		test(`should document various configurations`, () =>
 		{
@@ -326,7 +312,6 @@ describe(`Console Internal - _logErrorArgv`, () =>
 
 		/**
 		 * 測試：基本行為應該與 _logArgv 相同
-		 * Test: Basic behavior should be the same as _logArgv
 		 */
 		test(`should have same behavior as _logArgv`, () =>
 		{
@@ -338,7 +323,6 @@ describe(`Console Internal - _logErrorArgv`, () =>
 
 		/**
 		 * 測試：預設應該使用 error 作為方法名
-		 * Test: Should use error as default method name
 		 */
 		test(`should use error as default method name`, () =>
 		{
@@ -349,7 +333,6 @@ describe(`Console Internal - _logErrorArgv`, () =>
 
 		/**
 		 * 測試：快照記錄錯誤日誌結果
-		 * Test: Snapshot records error log results
 		 */
 		test(`should match snapshot for error log`, () =>
 		{
@@ -365,7 +348,6 @@ describe(`Console Internal - _logErrorArgv`, () =>
 
 		/**
 		 * 測試：自訂 failBack 應該被正確應用
-		 * Test: Custom failBack should be correctly applied
 		 */
 		test(`should apply custom failBack`, () =>
 		{
@@ -381,7 +363,6 @@ describe(`Console Internal - _logErrorArgv`, () =>
 
 		/**
 		 * 測試：文件化快照 - 記錄錯誤處理行為
-		 * Test: Documented snapshot - record error handling behavior
 		 */
 		test(`should document error handling behavior`, () =>
 		{

@@ -17,7 +17,6 @@ c1.cyan.bgWhite.warn('cyan.bgWhite.warn');
 
 c1.blue.success('blue.success');
 c1.blue.ok('blue.ok');
-//
 c1.underline.info('underline.info');
 c1.underline.bold.info('underline.bold.info');
 c1.underline.bold.inverse.info('underline.bold.inverse.info');

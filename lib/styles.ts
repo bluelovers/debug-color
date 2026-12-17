@@ -12,8 +12,8 @@ import { IStyles, IStylesFnNames, IStylesNamesWithoutFn } from './types';
  *
  * 透過取得 Chalk 建構函式的 prototype，並過濾出所有可用的樣式方法名稱
  *
- * @param chalk - Chalk 實例 / Chalk instance
- * @returns 樣式名稱陣列 / Array of style names
+ * @param chalk - Chalk 實例
+ * @returns 樣式名稱陣列
  *
  * @example
  * ```typescript

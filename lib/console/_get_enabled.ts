@@ -5,8 +5,8 @@ import Console2 from '../node';
  *
  * 透過嚴格不等於 false 來判斷是否啟用 debug
  *
- * @param enabled - 啟用狀態 / Enabled status
- * @returns 是否啟用 / Whether enabled
+ * @param enabled - 啟用狀態
+ * @returns 是否啟用
  *
  * @example
  * // _get_enabled 使用嚴格不等於 ( !== ) 判斷
@@ -39,8 +39,8 @@ export function _get_enabled(enabled: boolean): enabled is true
  *
  * 使用空值合併運算子確保預設為 false
  *
- * @param enabled - 啟用狀態 / Enabled status
- * @returns 啟用狀態 / Enabled status
+ * @param enabled - 啟用狀態
+ * @returns 啟用狀態
  *
  * @example
  * // _set_enabled 使用空值合併 (??) 確保預設為 false

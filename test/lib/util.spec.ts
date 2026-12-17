@@ -1,6 +1,5 @@
 /**
  * 工具函數模組測試
- * Utility functions module tests
  *
  * @module debug-color2/test/util
  */

@@ -12,9 +12,9 @@ import { DateTime } from 'luxon';
  * 2. 若有自訂函式，則傳遞相關資料並呼叫該函式
  * 3. 若無自訂函式，則使用 Luxon 產生預設格式的時間戳
  *
- * @param this - Console2 實例 / Console2 instance
- * @param data - 時間資料 / Time data
- * @returns 格式化後的時間字串 / Formatted time string
+ * @param this - Console2 實例
+ * @param data - 時間資料
+ * @returns 格式化後的時間字串
  *
  * @example
  * // 預設格式（timeFormat: '[HH:mm:ss.SSS]'）
