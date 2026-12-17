@@ -3,6 +3,65 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/debug-color/compare/debug-color2@1.3.2...debug-color2@2.0.1) (2026-12-17)
+
+
+### BREAKING CHANGES
+
+* **deps:** peerDependencies 已被移除，依赖 `debug` 的用户需要自行安装。
+
+
+
+### 🐛　Bug Fixes
+
+* 修正 test/colors.spec.ts 匯入路徑 ([46ce378](https://github.com/bluelovers/debug-color/commit/46ce378146a1edae083f75b600012263a544a28e))
+* 修正 lib/node.ts 匯入路徑並移除 styles.ts/val.ts 的多餘 re-export ([1519871](https://github.com/bluelovers/debug-color/commit/1519871fb572569721ba1496f0228b4ace9e6afb))
+
+
+### ✨　Features
+
+* **deps:** 升级到2.0.0版本并更新依赖 ([3988c26](https://github.com/bluelovers/debug-color/commit/3988c264cf4bdce569e6943b79d8e40eb7f328cd))
+* **util:** 新增样式克隆模块并重构Console2克隆方法 ([5f0e0c2](https://github.com/bluelovers/debug-color/commit/5f0e0c2545da34e5e6b40b983b6c0552e67df5db))
+* **util:** 新增样式克隆模块与核心样式应用 ([410bbf2](https://github.com/bluelovers/debug-color/commit/410bbf2ff36c42a8de7f16fe423152b978a027d2))
+
+
+### 📦　Code Refactoring
+
+* **lib:** 移除冗餘的模組標籤並將程式碼註解全面中文化 ([f5d6fcc](https://github.com/bluelovers/debug-color/commit/f5d6fcc618f23b63a91ecd5886b88f4a7cf16626))
+* **lib:** 優化程式碼註解並簡化文件結構 ([f0228a9](https://github.com/bluelovers/debug-color/commit/f0228a9d260c6ad53e79ff2e0c7599b0a4e570ae))
+
+
+### 📚　Documentation
+
+* 在相關區塊旁邊加上 ioptions.md 引用連結 ([cc7c4e6](https://github.com/bluelovers/debug-color/commit/cc7c4e6d6fffef1bdb332492349c0468b979acc4))
+* 在 README.md 新增 ioptions.md 連結 ([f059b79](https://github.com/bluelovers/debug-color/commit/f059b796ac3feb1170fd2fdad09b9c6ba5e8af37))
+* 在 README.md 新增 console2-internal.md 連結 ([e7748ab](https://github.com/bluelovers/debug-color/commit/e7748ab857681195ad7a1d42d6eeafbdc23d59e4))
+* 新增並更新函式與屬性的 [@example](https://github.com/example) 註解 ([ffe57fa](https://github.com/bluelovers/debug-color/commit/ffe57fab7db3e020ccc0538fc1577f52458bbe09))
+* add bilingual comments to logger.ts ([b4e4cf9](https://github.com/bluelovers/debug-color/commit/b4e4cf9f7e589c071bebe7e76e5081ef15793250))
+* add bilingual comments to TypeScript files ([b72e66a](https://github.com/bluelovers/debug-color/commit/b72e66a33b07c0cdbf0485a46863c17f874b7007))
+* **docs:** 移除所有 JSDoc 中的英文說明並統一為中文 ([d367e6d](https://github.com/bluelovers/debug-color/commit/d367e6df37998af1ef0a44ea7fc187f48f81a699))
+
+
+### 🚨　Tests
+
+* 新增和完善测试用例与快照 ([2bc4be8](https://github.com/bluelovers/debug-color/commit/2bc4be81bb9435a563892a0e325bce3f2f4ceb5c))
+* **test:** 將測試框架從 Jest 切換至 Node.js 原生測試工具並引入快照測試 ([429fcca](https://github.com/bluelovers/debug-color/commit/429fcca28c61a11de18c6286a2b602456db59a8c))
+
+
+### 🛠　Build System
+
+* 更新編譯產物和建置設定 ([feb9b94](https://github.com/bluelovers/debug-color/commit/feb9b947903c857f6b1d75bdc928f6f5fde1ded3))
+* update build ([bb14584](https://github.com/bluelovers/debug-color/commit/bb1458494efdbe5b44634ac1b7a35f4006938333))
+* **config:** 將套件管理工具從 yarn 切換至 pnpm 並配置 workspace ([7eabe85](https://github.com/bluelovers/debug-color/commit/7eabe85107cf8b60172d270b240ba518f0763409))
+* **deps:** 更新依賴版本並優化測試與編譯指令 ([8ec5e4a](https://github.com/bluelovers/debug-color/commit/8ec5e4a43dd31f8e66441acbdd7c0e294c4714a1))
+
+
+### 🔖　Miscellaneous
+
+* . ([7e626ee](https://github.com/bluelovers/debug-color/commit/7e626eeba22f5767f8d7945fe5cfe4c0529dcb83))
+
+
+
 ## [1.3.2](https://github.com/bluelovers/debug-color/compare/debug-color2@1.3.1...debug-color2@1.3.2) (2022-08-20)
 
 **Note:** Version bump only for package debug-color2

@@ -1,6 +1,6 @@
 {
   "name": "debug-color2",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Colorize console.log output with customizable styles, timestamps, and labels. Works with the debug module and supports RGB, HSL, HEX, and keyword colors.",
   "keywords": [
     "256",
