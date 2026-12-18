@@ -606,7 +606,7 @@ exports[`styleNamesWithoutFn > blue 2`] = `
       {
         close: '\\x1B[39m',
         closeRe: /\\[39m/g,
-        open: '\\x1B[94m'
+        open: '<blue.open: env-dependent>'
       }
     ],
     enabled: [Getter/Setter],
