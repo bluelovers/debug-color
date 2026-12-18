@@ -30,7 +30,7 @@ export declare function _logErrorArgv(this: Console2, argv: any[], name?: string
  * 處理流程：
  * 1. 使用 util.format 格式化輸入參數
  * 2. 套用 Chalk 樣式
- * 3. 根據設定加入時間戳和標籤
+ * 3. 根據設定依序加入前綴、時間戳和標籤
  * 4. 套用自定義顏色（若有的話）
  * 5. Windows 平台的特殊修復
  * 6. 回傳處理後的參數和目標方法名稱
@@ -48,9 +48,10 @@ export declare function _logErrorArgv(this: Console2, argv: any[], name?: string
  * // 1. util.format('Hello', { name: 'World' }) → 'Hello { name: \'World\' }'
  * // 2. 套用 Chalk 樣式 → 彩色文字
  * // 3. data.time 啟用時加入時間戳 → [14:30:25.123]
- * // 4. data.label 啟用時加入標籤 → [MY_APP]
- * // 5. data.colors[log] 存在時套用自定義顏色
- * // 6. 需要時執行 Windows 修復
+ * // 4. data.prefix 設定時加入前綴 → MY_APP（預設位置在時間戳之後）
+ * // 5. data.label 啟用時加入標籤 → [MY_APP]
+ * // 6. data.colors[log] 存在時套用自定義顏色
+ * // 7. 需要時執行 Windows 修復
  *
  * // 輸出：{ name: 'log', arr: ['[14:30:25.123]', '[MY_APP]', 'Hello {...}'] }
  *

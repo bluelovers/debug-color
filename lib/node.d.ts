@@ -430,6 +430,13 @@ export declare class Console2 {
      */
     protected _labelFormat(data: Parameters<IOptions["labelFormatFn"]>[0]): string;
     /**
+     * 解析前綴
+     *
+     * @param data - 前綴資料
+     * @returns 前綴字串，無前綴時為 undefined
+     */
+    protected _prefix(data: Parameters<IOptions["labelFormatFn"]>[0]): string;
+    /**
      * 格式化錯誤參數
      *
      * @param argv - 參數陣列
