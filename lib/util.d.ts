@@ -10,6 +10,24 @@ import { ITSArrayListMaybeReadonly } from 'ts-type/lib/type/base';
  */
 export declare function isForceColor(env?: any): boolean | number | Level;
 /**
+ * 檢查是否依 `NO_COLOR` 停用顏色輸出 (No Color)
+ *
+ * 環境變數 `NO_COLOR` 經 `env-bool` 解析為真值（如 `1`、`true`、`yes`、`on`）即停用顏色；
+ * `FORCE_COLOR` 屬開發端覆寫，優先於 `NO_COLOR`
+ *
+ * @param env - 環境變數物件，預設取 `process.env`
+ * @returns 是否應停用顏色輸出
+ *
+ * @example
+ * ```typescript
+ * import { isNoColor } from 'debug-color2/lib/util';
+ *
+ * isNoColor({ NO_COLOR: '1' }); // true
+ * isNoColor({ NO_COLOR: '0' }); // false
+ * ```
+ */
+export declare function isNoColor(env?: any): boolean;
+/**
  * 檢查終端機是否支援顏色
  *
  * @returns 顏色支援等級
