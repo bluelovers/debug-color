@@ -24,6 +24,7 @@ import { _logArgv, _logErrorArgv } from './console/_logArgv';
 import { _time } from './console/_time';
 import { _logFormat } from './console/_logFormat';
 import { _labelFormat } from './console/_labelFormat';
+import { _prefix } from './console/_prefix';
 import { _log } from './console/_log';
 import { _get_enabled, _set_enabled } from './console/_get_enabled';
 
@@ -653,6 +654,17 @@ export class Console2
 	protected _labelFormat(data: Parameters<IOptions["labelFormatFn"]>[0])
 	{
 		return _labelFormat.call(this, data)
+	}
+
+	/**
+	 * 解析前綴
+	 *
+	 * @param data - 前綴資料
+	 * @returns 前綴字串，無前綴時為 undefined
+	 */
+	protected _prefix(data: Parameters<IOptions["labelFormatFn"]>[0])
+	{
+		return _prefix.call(this, data)
 	}
 
 	/**

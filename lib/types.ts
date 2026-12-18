@@ -209,6 +209,20 @@ export interface IStyles
 }
 
 /**
+ * prefix 輸出位置
+ *
+ * 決定前綴相對於時間戳與標籤的輸出時機
+ */
+export enum EnumPrefixPosition {
+	/** 時間戳之前 */
+	beforeTime = 'before-time',
+	/** 時間戳之後、標籤之前（預設） */
+	afterTime = 'after-time',
+	/** 標籤之後、訊息之前 */
+	afterLabel = 'after-label',
+}
+
+/**
  * 選項介面 - Console2 的配置選項
  *
  * 用於配置 Console2 實例的各種選項
@@ -300,6 +314,48 @@ export interface IOptions
 	 * console2.log('Hello');  // Hello (no label)
 	 */
 	label?: boolean | string[],
+
+	/**
+	 * 輸出前綴
+	 *
+	 * 設定後於每筆日誌輸出指定前綴；字串直接輸出，函式則以日誌上下文（name / argv / failBack）產生前綴，
+	 * 回傳空字串時不輸出前綴；未設定時不輸出
+	 *
+	 * @default undefined
+	 *
+	 * @example
+	 * // 字串前綴
+	 * const console2 = new Console2(console, { prefix: 'MY_APP' });
+	 * console2.log('Hello');  // MY_APP Hello
+	 *
+	 * @example
+	 * // 依日誌方法動態產生前綴
+	 * const console2 = new Console2(console, {
+	 *   prefix: (data) => data.name === 'error' ? '!!' : '',
+	 * });
+	 * console2.error('Boom');  // !! Boom
+	 * console2.log('Hi');      // Hi（回傳空字串不輸出前綴）
+	 */
+	prefix?: string | ((data: Parameters<IOptions["labelFormatFn"]>[0]) => string),
+
+	/**
+	 * prefix 輸出位置
+	 *
+	 * 僅在 prefix 有設定時生效
+	 *
+	 * @default EnumPrefixPosition.afterTime
+	 *
+	 * @example
+	 * import { EnumPrefixPosition } from 'debug-color2/lib/types';
+	 *
+	 * const console2 = new Console2(console, {
+	 *   time: true,
+	 *   prefix: 'MY_APP',
+	 *   prefixPosition: EnumPrefixPosition.beforeTime,
+	 * });
+	 * console2.log('Hello');  // MY_APP [14:30:25.123] Hello
+	 */
+	prefixPosition?: EnumPrefixPosition,
 
 	/**
 	 * 顯示時間標籤
