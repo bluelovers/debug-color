@@ -14,7 +14,7 @@ import { methods_stdout, methods_stderr, methods } from './fill-property';
 import { styleNames, styleNamesFn } from './styles';
 import { IChalkOptions } from './types';
 import { defaultColors, SYM_CHALK, SYM_CONSOLE, SYM_DATA } from './val';
-import { arrayIncludes, hasConsoleStream, isForceColor } from './util';
+import { arrayIncludes, hasConsoleStream, isForceColor, isNoColor } from './util';
 
 import { IChalk, IOptions, IStyles, IConsoleWithStream, InspectOptions, ILevel, IWriteStream } from './types';
 import { ICrossConsole, IMethods } from './types/CrossConsole';
@@ -246,6 +246,14 @@ export class Console2
 		else if (!this[SYM_CHALK].enabled && isForceColor())
 		{
 			this[SYM_CHALK].enabled = true;
+		}
+		else if (isNoColor() && !isForceColor())
+		{
+			/**
+			 * 依 `NO_COLOR` 停用顏色輸出；
+			 * `chalkOptions.enabled` 與 `FORCE_COLOR` 皆為明確啟用設定，優先於 `NO_COLOR`
+			 */
+			this[SYM_CHALK].enabled = false;
 		}
 
 		if (this[SYM_DATA].inspectOptions?.depth < 0)
