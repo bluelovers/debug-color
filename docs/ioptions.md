@@ -98,8 +98,8 @@ console2.log('Hello');  // [14:30:25.123] Hello
 |------|------|--------|------|
 | timeFormat | `string` | `'[HH:mm:ss.SSS]'` | 自定義時間格式 |
 
-**Description**: 使用 Luxon 的時間格式語法。
-Uses Luxon's time format syntax.
+**Description**: 使用 Dayjs 的時間格式語法，最外層 `[...]` 方括號會原樣保留輸出。
+Uses Dayjs's time format syntax; the outermost `[...]` brackets are preserved in output.
 
 ```typescript
 // 簡單格式
@@ -107,17 +107,17 @@ const console2 = new Console2(console, { time: true, timeFormat: '[HH:mm:ss]' })
 console2.log('Test');  // [14:30:25] Test
 
 // 完整日期時間格式
-const console2 = new Console2(console, { time: true, timeFormat: '[yyyy-MM-dd HH:mm:ss]' });
+const console2 = new Console2(console, { time: true, timeFormat: '[YYYY-MM-DD HH:mm:ss]' });
 console2.log('Test');  // [2024-01-15 14:30:25] Test
 ```
 
-**Luxon 格式語法 / Luxon Format Syntax**:
+**Dayjs 格式語法 / Dayjs Format Syntax**:
 
 | 格式 | 範例 | 說明 |
 |------|------|------|
-| `yyyy` | 2024 | 完整年份 |
+| `YYYY` | 2024 | 完整年份 |
 | `MM` | 01 | 月份（兩位數） |
-| `dd` | 15 | 日期（兩位數） |
+| `DD` | 15 | 日期（兩位數） |
 | `HH` | 14 | 小時（24小時制） |
 | `mm` | 30 | 分鐘 |
 | `ss` | 25 | 秒鐘 |
@@ -135,15 +135,13 @@ console2.log('Test');  // [2024-01-15 14:30:25] Test
 Allows completely custom timestamp generation logic.
 
 ```typescript
-import { DateTime } from 'luxon';
-
 const console2 = new Console2(console, {
   time: true,
   timeFormatFn: (data) => {
-    // data.date = DateTime 實例
+    // data.date = Dayjs 實例
     // data.failBackTimeFormat = 預設格式字串
     // data.name = 方法名稱
-    return `[${data.date.toFormat('yyyy-MM-dd')}]`;
+    return `[${data.date.format('YYYY-MM-DD')}]`;
   },
 });
 console2.log('Test');  // [2024-01-15] Test
@@ -161,8 +159,8 @@ interface ITimeFormatFnData {
   failBack: string;
   /** 預設時間格式 / Default time format */
   failBackTimeFormat: string;
-  /** DateTime 實例 / DateTime instance */
-  date: DateTime;
+  /** Dayjs 實例 / Dayjs instance */
+  date: Dayjs;
 }
 ```
 
@@ -374,7 +372,6 @@ console2.log('Hello World');
 ```typescript
 import { Console2 } from 'debug-color2';
 import chalk from 'chalk';
-import { DateTime } from 'luxon';
 
 const console2 = new Console2(console, {
   // 啟用輸出
@@ -387,14 +384,14 @@ const console2 = new Console2(console, {
   time: true,
 
   // 自定義時間格式
-  timeFormat: '[yyyy-MM-dd HH:mm:ss]',
+  timeFormat: '[YYYY-MM-DD HH:mm:ss]',
 
   // 自定義時間格式函數
   timeFormatFn: (data) => {
     if (data.name === 'error') {
-      return `[${data.date.toFormat('yyyy-MM-dd HH:mm:ss.SSS')}]`;
+      return `[${data.date.format('YYYY-MM-DD HH:mm:ss.SSS')}]`;
     }
-    return `[${data.date.toFormat('HH:mm:ss')}]`;
+    return `[${data.date.format('HH:mm:ss')}]`;
   },
 
   // 自定義標籤格式函數
@@ -444,7 +441,7 @@ const console2 = new Console2(console, {
 
 ```typescript
 import { Chalk, ChalkOptions, InspectOptions } from 'chalk';
-import { DateTime } from 'luxon';
+import { Dayjs } from 'dayjs';
 
 export interface IOptions {
   /** 啟用或停用日誌顯示 */
@@ -462,7 +459,7 @@ export interface IOptions {
   /** 自定義時間格式函數 */
   timeFormatFn?<T extends unknown[]>(data: Parameters<IOptions["labelFormatFn"]>[0] & {
     failBackTimeFormat: string;
-    date: DateTime;
+    date: Dayjs;
   }): string;
 
   /** 允許自定義標籤格式 */
@@ -531,4 +528,4 @@ chalk.keyword(keyword)       // CSS 顏色關鍵字
 - [Console2 API](./functions-api.md) - 函數 API 說明
 - [Implementation](./implementation.md) - 實作說明
 - [Chalk 官網](https://github.com/chalk/chalk) - 顏色庫
-- [Luxon 日期時間](https://moment.github.io/luxon/) - 時間格式庫
+- [Dayjs 日期時間](https://day.js.org/) - 時間格式庫

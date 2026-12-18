@@ -4,7 +4,7 @@
  * @created 2020/6/11
  */
 import { Chalk, Level, ChalkOptions, Chalk as IChalk, Level as ILevel, ChalkOptions as IChalkOptions } from 'chalk';
-import { DateTime } from 'luxon';
+import { Dayjs } from 'dayjs';
 import { InspectOptions } from "util";
 export type { InspectOptions } from 'util';
 /** Chalk 類型 */
@@ -188,13 +188,11 @@ export interface IStyles {
  *
  * @example
  * // 自定義時間和標籤格式化函數
- * import { DateTime } from 'luxon';
- *
  * const console2 = new Console2(console, {
  *   time: true,
  *   timeFormatFn: (data) => {
  *     // 自定義時間格式
- *     return `[${data.date.toFormat('yyyy-MM-dd HH:mm:ss')}]`;
+ *     return `[${data.date.format('YYYY-MM-DD HH:mm:ss')}]`;
  *   },
  *   labelFormatFn: (data) => {
  *     // 自定義標籤格式
@@ -268,7 +266,7 @@ export interface IOptions {
     /**
      * 允許自定義時間格式
      *
-     * 使用 Luxon 的時間格式語法
+     * 使用 Dayjs 的時間格式語法，最外層 `[...]` 方括號會原樣保留輸出
      *
      * @default '[HH:mm:ss.SSS]'
      *
@@ -279,7 +277,7 @@ export interface IOptions {
      *
      * @example
      * // 完整日期時間格式
-     * const console2 = new Console2(console, { time: true, timeFormat: '[yyyy-MM-dd HH:mm:ss]' });
+     * const console2 = new Console2(console, { time: true, timeFormat: '[YYYY-MM-DD HH:mm:ss]' });
      * console2.log('Test');  // [2024-01-15 14:30:25] Test
      *
      * @example
@@ -287,7 +285,7 @@ export interface IOptions {
      * const console2 = new Console2(console, { time: true, timeFormat: '[HH:mm]' });
      * console2.log('Test');  // [14:30] Test
      *
-     * @see https://moment.github.io/luxon/#/formatting?id=table-of-tokens Luxon 格式語法
+     * @see https://day.js.org/docs/display/format Dayjs 格式語法
      */
     timeFormat?: string;
     /**
@@ -295,20 +293,18 @@ export interface IOptions {
      *
      * 允許完全自定義時間戳的生成邏輯
      *
-     * @param data - 包含 DateTime 和 failBackTimeFormat 的物件
+     * @param data - 包含 Dayjs 和 failBackTimeFormat 的物件
      * @returns 格式化後的字串
      *
      * @example
      * // 使用自定義函數
-     * import { DateTime } from 'luxon';
-     *
      * const console2 = new Console2(console, {
      *   time: true,
      *   timeFormatFn: (data) => {
-     *     // data.date = DateTime 實例
+     *     // data.date = Dayjs 實例
      *     // data.failBackTimeFormat = 預設格式字串
      *     // data.name = 方法名稱
-     *     return `[${data.date.toFormat('yyyy-MM-dd')}]`;
+     *     return `[${data.date.format('YYYY-MM-DD')}]`;
      *   },
      * });
      * console2.log('Test');  // [2024-01-15] Test
@@ -319,15 +315,15 @@ export interface IOptions {
      *   time: true,
      *   timeFormatFn: (data) => {
      *     if (data.name === 'error') {
-     *       return `[${data.date.toFormat('yyyy-MM-dd HH:mm:ss.SSS')}]`;
+     *       return `[${data.date.format('YYYY-MM-DD HH:mm:ss.SSS')}]`;
      *     }
-     *     return `[${data.date.toFormat('HH:mm:ss')}]`;
+     *     return `[${data.date.format('HH:mm:ss')}]`;
      *   },
      * });
      */
     timeFormatFn?<T extends unknown[]>(data: Parameters<IOptions["labelFormatFn"]>[0] & {
         failBackTimeFormat: string;
-        date: DateTime;
+        date: Dayjs;
     }): string;
     /**
      * 允許自定義標籤格式

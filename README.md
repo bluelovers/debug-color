@@ -90,7 +90,7 @@ export interface IOptions
      */
     timeFormatFn?<T extends unknown[]>(data: {
         failBackTimeFormat: string
-        date: DateTime,
+        date: Dayjs,
     }): string;
 
     /**

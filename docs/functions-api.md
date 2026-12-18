@@ -738,7 +738,7 @@ console.log(console1._time());
 // 自訂時間格式
 const console2 = new Console2({
     time: true,
-    timeFormat: '[YYYY-MM-DD HH:mm:ss]'  // 使用 Luxon 格式
+    timeFormat: '[YYYY-MM-DD HH:mm:ss]'  // 使用 Dayjs 格式
 });
 console.log(console2._time());
 // 輸出: '[2024-01-15 14:30:25]'
@@ -748,7 +748,7 @@ const console3 = new Console3({
     time: true,
     timeFormatFn: ({ date, failBackTimeFormat, name, argv }) => {
         // 自訂格式化邏輯
-        return `[${date.toFormat(failBackTimeFormat)}] [${name.toUpperCase()}]`;
+        return `[${date.format(failBackTimeFormat)}] [${name.toUpperCase()}]`;
     }
 });
 console.log(console3._time({ name: 'info', argv: ['test'], failBack: 'log' }));
@@ -778,7 +778,7 @@ import { Console2 } from 'debug-color2/lib/node';
 const console2 = new Console2({
     time: true,
     timeFormatFn: ({ date, failBackTimeFormat }) => {
-        return date.toFormat(failBackTimeFormat);
+        return date.format(failBackTimeFormat);
     }
 });
 ```
