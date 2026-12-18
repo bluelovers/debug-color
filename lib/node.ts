@@ -8,7 +8,6 @@
 
 import chalk from 'chalk';
 import { Console } from 'console';
-import { DateTime } from 'luxon';
 import { format as utilFormat, inherits as utilInherits } from 'util';
 import isNodeJs from './chk';
 import { methods_stdout, methods_stderr, methods } from './fill-property';

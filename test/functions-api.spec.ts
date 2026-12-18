@@ -355,7 +355,7 @@ describe(`Debug-Color Functions API`, () =>
 			const console2 = new Console2(null, {
 				enabled: true,
 				time: true,
-				timeFormat: 'yyyy-MM-dd HH:mm:ss',
+				timeFormat: 'YYYY-MM-DD HH:mm:ss',
 			}) as any;
 
 			const formatted = console2._time();

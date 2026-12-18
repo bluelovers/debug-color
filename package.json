@@ -98,10 +98,11 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-assert/node-snapshot-serializers": "^1.0.11",
     "@types/luxon": "^3.7.6",
     "ansi-styles": "<6 >=5.2.0",
     "chalk": "<3 >=2.4.2",
+    "dayjs": "^1.11.23",
+    "dayjs-tz-helper": "^1.0.8",
     "env-bool": "^2.0.3",
     "luxon": "^3.7.2",
     "ts-type": "^3.0.28",
@@ -110,6 +111,7 @@
   "devDependencies": {
     "@bluelovers/jest-config": "^1.1.24",
     "@bluelovers/tsconfig": "^2.0.3",
+    "@lazy-assert/node-snapshot-serializers": "^1.0.11",
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
