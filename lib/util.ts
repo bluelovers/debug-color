@@ -13,7 +13,7 @@ import { SYM_CHALK } from './val';
  */
 export function isForceColor(env?): boolean | number | Level
 {
-	if (typeof env === 'undefined' && process)
+	if (typeof env === 'undefined' && typeof process !== 'undefined')
 	{
 		env = process.env;
 	}
