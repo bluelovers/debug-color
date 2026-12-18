@@ -3,6 +3,55 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.1](https://github.com/bluelovers/debug-color/compare/debug-color2@2.0.2...debug-color2@3.0.1) (2026-12-18)
+
+
+### BREAKING CHANGES
+
+* **release:** 升級版本至 3.0.0
+
+
+
+### 🐛　Bug Fixes
+
+* **util:** 修正判斷 process 是否存在的邏輯以避免參考錯誤 ([b3d9781](https://github.com/bluelovers/debug-color/commit/b3d9781911309a0b957bdad7f5900f7c326c1fb4))
+
+
+### ✨　Features
+
+* **console:** 新增 prefix 功能以支援自定義日誌前綴 ([be71e40](https://github.com/bluelovers/debug-color/commit/be71e40b82804705eafcb1b076ef5a4d40fb045d))
+* **util:** 新增對 NO_COLOR 環境變數的支援 ([01b03ab](https://github.com/bluelovers/debug-color/commit/01b03abf326ca2443a28f52fe9f2d67ee8fb8a82))
+
+
+### 📦　Code Refactoring
+
+* **lib:** 將時間處理函式庫從 luxon 切換至 dayjs ([4b59ae5](https://github.com/bluelovers/debug-color/commit/4b59ae582e6ae18ec1c0b929856a9f3098740ef6))
+* **test:** 優化 TypeScript 配置以支援 Node.js 原生類型 ([70029c9](https://github.com/bluelovers/debug-color/commit/70029c9f2f4aa8197ec8c44fae23b3890b8a1709))
+
+
+### 📚　Documentation
+
+* 更新文件以反映時間處理函式庫從 Luxon 切換至 Dayjs 的變更 ([51d6472](https://github.com/bluelovers/debug-color/commit/51d6472082342cd0e99b0ac442081164705a04ac))
+* **readme:** 優化 README.md 內容與語言一致性 ([d529b8b](https://github.com/bluelovers/debug-color/commit/d529b8b9dc2e591bf6f243075e79956e2e12965a))
+
+
+### 🚨　Tests
+
+* **snapshot:** 引入環境相依值佔位符以穩定顏色測試快照 ([e3ef39b](https://github.com/bluelovers/debug-color/commit/e3ef39bf15ef79fa7fe1af3863d3d19b9e13bca2))
+
+
+### 🛠　Build System
+
+* update build ([6c57782](https://github.com/bluelovers/debug-color/commit/6c57782e23e70da87ef4a4690e4bdc9c9441d192))
+* update build ([75861f0](https://github.com/bluelovers/debug-color/commit/75861f0043386e6a71a4574514f20c0b80201b57))
+
+
+### ♻️　Chores
+
+* **release:** 升級版本至 3.0.0 ([f95165a](https://github.com/bluelovers/debug-color/commit/f95165ad0de1c1c7e7584f22c8b89e591b1aae1b))
+
+
+
 ## [2.0.2](https://github.com/bluelovers/debug-color/compare/debug-color2@2.0.1...debug-color2@2.0.2) (2026-12-17)
 
 **Note:** Version bump only for package debug-color2
